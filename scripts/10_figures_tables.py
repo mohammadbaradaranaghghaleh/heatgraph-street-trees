@@ -139,8 +139,10 @@ def table_patches():
                 "Study patches: 500 m core form metrics, data source and role in the experiments",
                 tex=dict(size=r"\footnotesize", tabcolsep="3.5pt", first=patch_name, colspec="llll" + "r" * 7,
                          placement="!h",
-                         caption=r"Study patches: morphology of the 500~m core, source of building heights and role in "
-                                 r"the experiments. LCZ, Local Climate Zone; BSF, building surface fraction; "
+                         caption=r"Study patches: morphology, source of building heights and role in the experiments. "
+                                 r"BSF, $h_\mathrm{aw}$, towers and water fraction refer to the 500~m core; building "
+                                 r"count, canopy share and walking-network length (sum of edge lengths) refer to the "
+                                 r"full 900~m window. LCZ, Local Climate Zone; BSF, building surface fraction; "
                                  r"$h_\mathrm{aw}$, area-weighted building height. Test patches were used only for "
                                  r"evaluation; Freiburg is the transfer patch with imputed heights.",
                          head=[r" & & & & & & & Towers & Water & Canopy & Walking \\",
@@ -325,9 +327,10 @@ def table_sensitivity():
                                  r"re-simulate the layouts optimised under the reference setting; objective settings "
                                  r"re-run greedy under the new objective, and the overlap is the Jaccard index of its "
                                  r"planted slots with the reference greedy layout. Greedy reduction is at 40\% of "
-                                 r"slots. Gravity decay is $\beta$ of the pedestrian-flow model.",
+                                 r"slots. Gravity decay is $\beta$ of the pedestrian-flow model. A dash marks physical "
+                                 r"settings, whose layouts are not re-optimised.",
                          head=[r"Setting & \makecell[r]{Greedy reduction\\at 40\% (\%)} & \makecell[r]{Greedy /\\random} "
-                               r"& \makecell[r]{Heuristic share\\of greedy (\%)} & \makecell[r]{Slot overlap\\with reference} \\"]))
+                               r"& \makecell[r]{Sun $\times$ flow share\\of greedy (\%)} & \makecell[r]{Slot overlap\\with reference} \\"]))
 
 
 def table_solweig(V):

@@ -33,6 +33,7 @@ EXTRA = {
     "lei2018": ("10.1080/01621459.2017.1307116", "Distribution-Free Predictive Inference for Regression", "Lei"),
     "shorrocks1980": ("10.2307/1913126", "The Class of Additively Decomposable Inequality Measures", "Shorrocks"),
     "erbs1982": ("10.1016/0038-092X(82)90302-4", "Estimation of the diffuse radiation fraction for hourly, daily and monthly-average global radiation", "Erbs"),
+    "wallenberg2022": ("10.5194/gmd-15-1107-2022", "Locating trees to mitigate outdoor radiant load of humans in urban areas", "Wallenberg"),
     "prata1996": ("10.1002/qj.49712253306", "A new long-wave formula for estimating downward clear-sky radiation at the surface", "Prata"),
 }
 # Stage-1 keys renamed to readable BibTeX keys
@@ -41,7 +42,7 @@ RENAME = {"philly_lup": "lachapelle2023", "arxiv:2310.05691": "schrodi2023", "ar
           "arxiv:1903.03894": "ying2019", "arxiv:2107.07511": "angelopoulos2021", "arxiv:2512.11896": "vu2025",
           "heidelberg_route": "kolaxidis2025", "solweig_gpu": "kamath2026"}
 MISC = {
-    "overture2026": ("Overture Maps Foundation", "Overture Maps: open map data (buildings, transportation, places, base themes)",
+    "overture2026": ("{Overture Maps Foundation}", "Overture Maps: open map data (buildings, transportation, places, base themes)",
                      "https://overturemaps.org", "2026"),
     "osm2026": ("{OpenStreetMap contributors}", "OpenStreetMap", "https://www.openstreetmap.org", "2026"),
     "openmeteo2026": ("{Open-Meteo}", "Open-Meteo Historical Weather API (ERA5-based)", "https://open-meteo.com", "2026"),
@@ -126,7 +127,7 @@ def main():
         if r["doi"].startswith("10.48550/arXiv."):
             aid = r["doi"].split("arXiv.")[1]
             a = arxiv_full(aid)
-            note = "Published at ICLR 2026" if aid == "2510.00457" else None
+            note = "{P}ublished at ICLR 2026" if aid == "2510.00457" else None
             kind, f = bib_from_arxiv(key, a, note=note)
             time.sleep(3)
         else:

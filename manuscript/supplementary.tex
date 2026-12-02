@@ -1,0 +1,70 @@
+%% Supplementary Material (anonymised) -- method details moved out of the main text for length.
+%% Compile: tectonic supplementary.tex
+\documentclass[11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \DeclareUnicodeCharacter{2010}{-}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Supplementary Material}, pdfauthor={}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\newcommand{\degC}{\ensuremath{^\circ}C}
+\newcommand{\tmrt}{\ensuremath{T_\mathrm{mrt}}}
+\setlength{\parskip}{0.5em}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Supplementary Material}\\[0.5em]
+{\large Where should street trees go? Exposure-weighted allocation with physics-informed surrogates}
+\end{center}
+
+\section{Radiation and thermal comfort engine}\label{s1}
+
+\paragraph{Sun and shadows.} Solar position follows the algorithm of the National Renewable Energy Laboratory~\citep{reda2004} as implemented in pvlib~\citep{holmgren2018}. Because the forcing gives radiation as the mean of the preceding hour, the sun is evaluated at the interval midpoint, which is also SOLWEIG's convention. Shadows are cast on the building and canopy height grids by the shifted-maximum raster method~\citep{ratti2004}. A ray passing through a crown between the trunk-zone top and the crown top is attenuated to a transmissivity of 3\%~\citep{konarska2014}; the trunk zone covers the lowest 25\% of tree height.
+
+\paragraph{Sky view factor.} The SVF of a horizontal receptor is
+\begin{equation}
+  \mathrm{SVF} = \frac{1}{n}\sum_{k=1}^{n}\cos^{2} h_k ,
+\end{equation}
+where $h_k$ is the horizon elevation in azimuth sector $k$, with $n = 36$ and a search radius of 200~m. Horizons are computed separately for buildings and for buildings plus crowns, and transmissive crowns weight the two.
+
+\paragraph{Mean radiant temperature.} Following \citet{thorsson2007}, the mean radiant flux density absorbed by a standing person and the resulting \tmrt{} are
+\begin{equation}
+  S_\mathrm{str} = a_k\Big(\sum_{i=1}^{6} F_i K_i + f_p\, I\, s\Big) + a_l \sum_{i=1}^{6} F_i L_i ,\qquad
+  \tmrt = \Big(\frac{S_\mathrm{str}}{a_l\,\sigma}\Big)^{1/4} - 273.15 .
+\end{equation}
+The angular factors are $F_i = 0.06$ for the upward and downward directions and $0.22$ for the four lateral directions. The absorption coefficients are $a_k = 0.70$ and $a_l = 0.97$. $I$ is direct normal irradiance, $s$ the sunlit fraction, $f_p$ the projected-area factor of a standing person, and $K_i$ and $L_i$ the short-wave and long-wave fluxes. Diffuse and direct radiation come from the forcing, decomposed with \citet{erbs1982} where only global radiation is available. Clear-sky emissivity follows \citet{prata1996}. Ground and wall temperatures rise above air temperature in proportion to absorbed radiation through two coefficients, which were calibrated together with the ground albedo against SOLWEIG-GPU.
+
+\paragraph{UTCI.} UTCI follows the operational procedure~\citep{brode2012} in its open implementation~\citep{tartarini2020}. Because UTCI expects 10~m wind, street-level ventilation enters as the forcing wind times an urban reduction factor of 0.5, clipped to the validity range of 0.5--17~m~s$^{-1}$.
+
+\paragraph{Receptor engine.} For label generation, the same equations are evaluated only at pedestrian receptor pixels and batched over plantings on a GPU. Two exact decompositions make this efficient. The horizon over buildings and crowns is the maximum of a building horizon, computed once, and a canopy horizon. Building shadows do not depend on trees, so they are computed once per hour. Unit tests confirm that the receptor engine reproduces the full-grid engine on synthetic scenes, with agreement in segment UTCI within $2\times10^{-3}$~\degC{} on both CPU and GPU.
+
+\section{Dataset, surrogate and optimiser details}\label{s2}
+
+\paragraph{Planting slots.} Candidate slots were placed 4~m on either side of street-like segments every 12~m. A slot was rejected if its crown disc touched a building or water, if canopy of at least 2~m already stood there, or if it lay within 8~m of another slot. At most 250 slots were kept per patch.
+
+\paragraph{Node features.} Segment nodes carry static morphology (length, orientation, local building height and building-only SVF) and hourly features (building-only sunlit fraction, solar elevation and azimuth, air temperature, relative humidity, direct and diffuse radiation, and wind). Slot nodes carry a planted flag and crown dimensions.
+
+\paragraph{Training.} Models were implemented in PyTorch Geometric~\citep{fey2019} and trained on a GPU with 96 hidden units, three message-passing layers, dropout 0.1 and AdamW~\citep{loshchilov2019} with learning rate $2\times10^{-3}$, weight decay $10^{-4}$, a cosine schedule and batch size 32. Early stopping used a patience of 10 epochs on the leave-patch-out validation patches.
+
+\paragraph{Conformal intervals.} Intervals are calibrated separately for each of the 36 hours (Mondrian calibration) on the validation patches, on which no model was trained. For calibration residuals $r_i = |y_i - \hat y_i|$ of hour $t$, the half-width $q_t$ is the $\lceil (n_t+1)(1-\alpha)\rceil$-th smallest residual. This gives marginal coverage of at least $1-\alpha$ for exchangeable data~\citep{lei2018,angelopoulos2021}; we use $\alpha = 0.1$.
+
+\paragraph{Optimiser.} NSGA-III~\citep{deb2014} was run in pymoo~\citep{blank2020} with two-point crossover, bit-flip mutation and 28 reference directions, 100 individuals and 150 generations on the GNN and 300 generations on the linear surrogate. The unseeded run used the same population size, generations, operators and random seed, with an initial population of the empty layout and random feasible layouts with a uniformly drawn number of trees.
+
+\paragraph{Sensitivity settings.} Crown transmissivity 0.01 and 0.10 (reference 0.03); young crown of 2~m radius and 6~m height and mature crown of 4~m radius and 12~m height (reference 3~m and 8~m); street wind factor 0.3 and 0.7 (reference 0.5); gravity decay 0.001 and 0.004~m$^{-1}$ (reference 0.002); heat-stress threshold 24 and 28~\degC{} (reference 26). Results are in Table~7 of the main text.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

@@ -374,5 +374,13 @@
     "source": "data/software, no DOI",
     "url": "https://open-meteo.com",
     "status": "URL only"
+  },
+  {
+    "key": "wallenberg2022",
+    "source": "extra",
+    "id": "10.5194/gmd-15-1107-2022",
+    "fetched_title": "Locating trees to mitigate outdoor radiant load of humans in urban areas using a metaheuristic hill-climbing algorithm – introducing TreePlanter v1.0",
+    "status": "PASS",
+    "checked": "Crossref API 2026-12-02 (authors Wallenberg, Lindberg, Rayner; GMD 15(3):1107-1128)"
   }
 ]
