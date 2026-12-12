@@ -214,6 +214,22 @@ def main():
         F["r6"] = sens
         F["r6_ratio_min_all"] = min(v["ratio_range"][0] for v in sens.values())
         F["r6_heur_share_max_all"] = max(v["heur_share_range"][1] for v in sens.values())
+    # ---- resubmission: space- vs exposure-based objectives, trees for equal benefit (scripts/14_novelty_experiments.py)
+    p = D / "stage5" / "novelty_objectives.json"
+    if p.exists():
+        R = [r for v in j(p)["patches"].values() for r in v["rows"]]
+        low = [r for r in R if r["budget"] <= 25]
+        for o in ("space_mean", "space_dose"):
+            F[f"nov_{o}_ped_share_range"] = rng([r["pedestrian_share_of_exposure_pct"][o] for r in R])
+            F[f"nov_{o}_ped_share_low_range"] = rng([r["pedestrian_share_of_exposure_pct"][o] for r in low])
+            F[f"nov_{o}_jaccard_range"] = rng([r["jaccard_vs_exposure"][o] for r in R])
+        F["nov_exposure_keeps_space_mean_range"] = rng([100 * r["space_mean_reduction_pct"]["exposure"] /
+                                                        r["space_mean_reduction_pct"]["space_mean"] for r in R])
+    p = D / "stage5" / "novelty_trees.json"
+    if p.exists():
+        T = [r for v in j(p)["patches"].values() for r in v["rows"]]
+        F["nov_trees_saving_vs_random_range"] = rng([r["saving_vs_random_pct"] for r in T])
+        F["nov_trees_saving_vs_sunflow_range"] = rng([r["saving_vs_sunflow_pct"] for r in T])
     (ROOT / "manuscript" / "facts.json").write_text(json.dumps(F, indent=2, default=float), encoding="utf-8")
     print(json.dumps({k: F[k] for k in F if k not in ("held_out", "bench", "solweig", "density", "split")}, indent=1,
                      default=float))

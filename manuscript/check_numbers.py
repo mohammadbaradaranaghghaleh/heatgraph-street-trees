@@ -54,7 +54,7 @@ check(not stack, f"unclosed environments: {stack}")
 for i in range(1, 8):
     check(re.search(rf"\\ref\{{fig:F{i}\}}", body), f"Fig. F{i} never referenced")
 for t in ("T1_patches", "T2_engine_vs_solweig", "T3_surrogates", "T4_benchmark", "T5_equity", "T6_solweig_verification",
-          "T7_sensitivity"):
+          "T7_sensitivity", "T8_objectives"):
     check(f"tables/{t}" in body, f"table {t} not input")
     check(f"tab:{t}" in body.replace("\\ref{", ""), f"table {t} never referenced")
 
@@ -142,7 +142,22 @@ expect.update({
     "heur vs random": (f"{rr(F['rev_heur_vs_random_ratio_range']['heur_sunflow'], '{:.1f}')} times the reduction of random", ""),
     "unseeded share": (f"reached only {rr(rs['nsga_unseeded'])}\\% of greedy's reduction", ""),
     "unseeded hv": (f"front was {rr([-x for x in F['rev_hv_unseeded_vs_seeded_pct_range'][::-1]])}\\% lower", ""),
-    "abstract heur": (f"achieved only {rr(rs['heur_sunflow'])}\\% of that reduction, and {rr(rs['heur_sun'])}\\% when", ""),
+    # resubmission (UFUG): planting for people versus planting for space; trees for equal benefit
+    "nov jaccard": (f"Jaccard index of only {rr(F['nov_space_mean_jaccard_range'], '{:.2f}')}", ""),
+    "nov jaccard abs": (f"(Jaccard index {rr(F['nov_space_mean_jaccard_range'], '{:.2f}')})", ""),
+    "nov ped share": (f"delivered {rr(F['nov_space_mean_ped_share_range'])}\\% of their reduction", ""),
+    "nov ped share abs": (f"delivered only {rr(F['nov_space_mean_ped_share_range'])}\\% of their pedestrian benefit", ""),
+    "nov ped share low": (f"and {rr(F['nov_space_mean_ped_share_low_range'])}\\% at budgets of 5--10\\% of slots", ""),
+    "nov space dose": (f"delivering {rr(F['nov_space_dose_ped_share_range'])}\\% of the pedestrian benefit", ""),
+    "nov keeps": (f"achieved {rr(F['nov_exposure_keeps_space_mean_range'])}\\% of the space-mean objective", ""),
+    "nov keeps abs": (f"kept {rr(F['nov_exposure_keeps_space_mean_range'])}\\% of the spatial cooling", ""),
+    "nov low min": (f"as little as {F['nov_space_mean_ped_share_low_range'][0]:.0f}\\% of its pedestrian benefit", ""),
+    "nov trees random": (f"with {rr(F['nov_trees_saving_vs_random_range'])}\\% fewer trees, and that of the sun", ""),
+    "nov trees rule": (f"rule with {rr(F['nov_trees_saving_vs_sunflow_range'])}\\% fewer trees, across", ""),
+    "nov trees abs": (f"needed {rr(F['nov_trees_saving_vs_random_range'])}\\% fewer trees than random planting and "
+                      f"{rr(F['nov_trees_saving_vs_sunflow_range'])}\\% fewer than a practitioner rule", ""),
+    "nov trees disc": (f"needed {rr(F['nov_trees_saving_vs_sunflow_range'])}\\% fewer trees than the best rule of thumb "
+                       f"we tested, and {rr(F['nov_trees_saving_vs_random_range'])}\\% fewer", ""),
     "r4 mean": (f"engine's mean cooling was {rr(F['r4_mean_under_engine_pct_range'])}\\% smaller", ""),
     "r4 strong": (f"by {rr([-x for x in F['r4_bias_strong_engine_range'][::-1]], '{:.2f}')}~\\degC{{}} on average", ""),
     "r4 weak": (f"it cooled less, by {rr(F['r4_bias_weak_engine_range'], '{:.2f}')}~\\degC", ""),
@@ -237,7 +252,7 @@ WHITELIST = {
     "1.5": "Lachapelle / McDonald", "12": "Kolaxidis", "26": "Kolaxidis/threshold", "18": "patches", "17": "patches",
     "2024": "year", "7": "Fig/Table", "64": "n/a", "1.8": "ratio", "6.0": "ratio", "3.0": "n/a", "0.30": "albedo",
     "1.36": "cal", "0.40": "cal", "9": "n/a", "60": "n/a", "0.0": "T5 range", "1.7": "T5 range", "13": "n/a",
-    "5070": "GPU model name (RTX 5070)", "256": "SHA-256 hash name",
+    "5070": "GPU model name (RTX 5070)", "1477893855": "affiliation postal code", "256": "SHA-256 hash name",
     "0.004": "sensitivity beta", "0.001": "sensitivity beta", "0.01": "sensitivity transmissivity",
     "0.10": "sensitivity transmissivity", "0.3": "sensitivity wind factor", "0.7": "sensitivity wind factor",
     "24": "sensitivity threshold", "28": "sensitivity threshold", "6": "young crown height", "12": "mature crown height",
@@ -247,7 +262,6 @@ WHITELIST = {
 r_, t_ = v2["test_city"], v2["transfer"]
 ANCHORS = [
     f"in an unseen city with an error of {f3(r_['change_mae'])}~\\degC",
-    f"largely imputed, the error was {f3(t_['change_mae'])}~\\degC. The two errors were {pct(skill(r_))}\\% and {pct(skill(t_))}\\% below",
     f"reduced the change error to {f3(r_['change_mae'])}~\\degC{{}} in Rotterdam, with a correlation of {f3(r_['change_corr'])} "
     f"and a UTCI error of {f3(r_['mae'])}~\\degC",
     f"In Freiburg the change error was {f3(t_['change_mae'])}~\\degC, with a correlation of {f3(t_['change_corr'])} "

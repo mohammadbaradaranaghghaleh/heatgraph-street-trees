@@ -296,6 +296,50 @@ SENS_LABEL = [("baseline", "Reference setting", "-"),
               ("threshold_28", "UTCI threshold 28 °C", "objective")]
 
 
+def table_objectives():
+    """T8: planting for people versus planting for space, and trees needed for equal benefit."""
+    O = jload(DATA_DIR / "stage5" / "novelty_objectives.json")
+    Tr = jload(DATA_DIR / "stage5" / "novelty_trees.json")
+    if not (O and Tr):
+        return
+    rng = lambda xs, f: f"{f.format(min(xs))}–{f.format(max(xs))}"
+    rows = []
+    for pid in TEST:
+        R, T = O["patches"][pid]["rows"], Tr["patches"][pid]["rows"]
+        rows.append([PATCH_LABEL[pid],
+                     rng([r["pedestrian_share_of_exposure_pct"]["space_mean"] for r in R], "{:.0f}"),
+                     rng([r["pedestrian_share_of_exposure_pct"]["space_dose"] for r in R], "{:.0f}"),
+                     rng([r["jaccard_vs_exposure"]["space_mean"] for r in R], "{:.2f}"),
+                     rng([100 * r["space_mean_reduction_pct"]["exposure"] / r["space_mean_reduction_pct"]["space_mean"]
+                          for r in R], "{:.0f}"),
+                     rng([t["saving_vs_random_pct"] for t in T], "{:.0f}"),
+                     rng([t["saving_vs_sunflow_pct"] for t in T], "{:.0f}")])
+    write_table("T8_objectives", ["Patch", "Pedestrian benefit of space-mean layout (% of exposure layout)",
+                                  "Pedestrian benefit of space-dose layout (% of exposure layout)",
+                                  "Slot overlap, space-mean vs exposure (Jaccard)",
+                                  "Space-mean cooling kept by exposure layout (%)",
+                                  "Fewer trees than random for equal benefit (%)",
+                                  "Fewer trees than sun x flow rule for equal benefit (%)"], rows,
+                "Planting for people versus planting for space, and trees needed for equal benefit "
+                "(engine-verified, ranges over five budgets)",
+                tex=dict(colspec="lrrrrrr", tabcolsep="2.5pt", size=r"\footnotesize",
+                         first=lambda s: s.replace(" (transfer)", ""),
+                         caption=r"Planting for people versus planting for space, as ranges over the five budgets "
+                                 r"(engine-verified). Greedy allocation was run on the same surrogate with three "
+                                 r"objectives: the person-weighted dose of this study (exposure), the dose with every "
+                                 r"street equally used (space dose) and the length-weighted mean UTCI (space mean). "
+                                 r"Pedestrian benefit is each layout's reduction of the person-weighted dose as a "
+                                 r"share of the exposure layout's. The last two columns give how many fewer trees the "
+                                 r"exposure layout needs to match random planting and the sun $\times$ flow rule at "
+                                 r"the same budget.",
+                         head=[r" & \multicolumn{2}{c}{\makecell{Pedestrian benefit\\of space-optimised\\layout (\%)}} & "
+                               r"\makecell[r]{Slot\\overlap} & \makecell[r]{Space cooling\\kept by\\exposure} & "
+                               r"\multicolumn{2}{c}{\makecell{Fewer trees for\\equal benefit (\%)}} \\",
+                               r"\cmidrule(lr){2-3}\cmidrule(lr){6-7}",
+                               r"Patch & Space mean & Space dose & (Jaccard) & layout (\%) & vs random & "
+                               r"vs sun $\times$ flow \\"]))
+
+
 def table_sensitivity():
     S = jload(DATA_DIR / "stage5" / "revision_round2_sensitivity.json")
     if not S:
@@ -649,6 +693,7 @@ def main(tables_only=False):
     table_benchmark(B)
     table_solweig(V)
     table_sensitivity()
+    table_objectives()
     if tables_only:
         return
     fig_engine_validation()

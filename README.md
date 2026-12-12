@@ -46,7 +46,7 @@ pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu    # 
 pip install -r requirements.txt
 # download heatgraph-data-<date>.zip from <DATA_DOI> and extract it here (it creates data/...)
 python scripts/make_release_archive.py --verify    # SHA-256 check of all 215 released files
-python reproduce.py                                 # regenerate + compare all 7 figures and 7 tables
+python reproduce.py                                 # regenerate + compare all 7 figures and 8 tables
 ```
 
 `reproduce.py` is non-destructive. It changes nothing in `figures/`, `tables/`, `manuscript/` or
@@ -149,7 +149,8 @@ Run it in a **fresh clone**: it refuses to run while released results are presen
 | 11 | Physics-feature correlation (reported in the text) | `scripts/11_feature_correlation.py` | `data/models/physics_feature_corr.json` | text |
 | 12 | Practitioner heuristics, NSGA-III without greedy seeding, SOLWEIG comparison on a common mask | `scripts/12_revision_experiments.py` | `data/stage5/<patch>/revision_r2r3.json`, `data/stage5/revision_r4_verification.json` | T4, T6, F5 |
 | 13 | Conformal coverage, per-district equity, sensitivity analysis, NSGA-III seed stability | `scripts/13_revision_round2.py` | `data/stage5/revision_round2_*.json` | T7, text |
-| 14 | Figures and tables | `scripts/10_figures_tables.py` | `figures/`, `tables/` | all |
+| 14 | Planting for people versus planting for space; trees needed for equal benefit | `scripts/14_novelty_experiments.py` | `data/stage5/novelty_*.json` | T8, text |
+| 15 | Figures and tables | `scripts/10_figures_tables.py` | `figures/`, `tables/` | all |
 
 `scripts/03_patch_search.py` documents how three patches were re-centred to match their intended
 typology. Its result is already recorded in `configs/patches.toml`, so it is not part of the default run.

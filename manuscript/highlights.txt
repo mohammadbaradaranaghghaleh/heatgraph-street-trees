@@ -1,6 +1,6 @@
 Highlights
-- Where street trees go can matter as much as how many are planted
-- A quarter to half as many well-placed trees matched the largest random planting
-- Planting the sunniest, busiest streets gave only 46–85% of model-based cooling
-- Greedy allocation on shading features matched the best cooling of any tested search
-- Equity gains came mostly from cooling the least exposed district less
+- Trees placed to cool street space gave 43–89% of the pedestrian benefit
+- Planting where people walk needed 28–56% fewer trees than a common rule
+- Same pedestrian cooling with 59–83% fewer trees than random planting
+- Pedestrian-weighted layouts kept 70–96% of the spatial cooling
+- A simple greedy shading ranking matched every tested optimiser

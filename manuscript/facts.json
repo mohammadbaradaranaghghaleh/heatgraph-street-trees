@@ -1375,5 +1375,41 @@
     }
   },
   "r6_ratio_min_all": 1.6652068183117639,
-  "r6_heur_share_max_all": 88.23790173532231
+  "r6_heur_share_max_all": 88.23790173532231,
+  "nov_space_mean_ped_share_range": [
+    42.60662595574763,
+    88.67598459329166
+  ],
+  "nov_space_mean_ped_share_low_range": [
+    42.60662595574763,
+    72.77921714742202
+  ],
+  "nov_space_mean_jaccard_range": [
+    0.13636363636363635,
+    0.6129032258064516
+  ],
+  "nov_space_dose_ped_share_range": [
+    45.531380591766975,
+    87.4986332714282
+  ],
+  "nov_space_dose_ped_share_low_range": [
+    45.531380591766975,
+    76.1474858550906
+  ],
+  "nov_space_dose_jaccard_range": [
+    0.09090909090909091,
+    0.5873015873015873
+  ],
+  "nov_exposure_keeps_space_mean_range": [
+    70.02580340629108,
+    96.13570750946771
+  ],
+  "nov_trees_saving_vs_random_range": [
+    58.86458629144009,
+    83.36956761952827
+  ],
+  "nov_trees_saving_vs_sunflow_range": [
+    28.366245173130654,
+    55.86666774418727
+  ]
 }

@@ -39,6 +39,9 @@ corr = corr.split("\\corref")[0]
 org = grab(r"organization=\{([^}]*)\}", author_block).group(1)
 city = grab(r"city=\{([^}]*)\}", author_block).group(1)
 country = grab(r"country=\{([^}]*)\}", author_block).group(1)
+addr = re.search(r"addressline=\{([^}]*)\}", author_block)
+pc = re.search(r"postcode=\{([^}]*)\}", author_block)
+city = ", ".join(x for x in (addr.group(1) if addr else "", city + (" " + pc.group(1) if pc else "")) if x)
 
 # ---------------------------------------------------------------- blind manuscript
 blind = src

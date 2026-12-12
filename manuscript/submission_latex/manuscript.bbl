@@ -1,0 +1,661 @@
+\begin{thebibliography}{61}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Misc
+\bibitem[{Angelopoulos and Bates(2021)}]{angelopoulos2021}
+\bibinfo{author}{Angelopoulos, A.N.}, \bibinfo{author}{Bates, S.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{A Gentle Introduction to Conformal Prediction and
+  Distribution-Free Uncertainty Quantification}}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2107.07511}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2107.07511}.
+%Type = Article
+\bibitem[{Benz and Burney(2021)}]{benz2021}
+\bibinfo{author}{Benz, S.A.}, \bibinfo{author}{Burney, J.A.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{Widespread Race and Class Disparities in Surface
+  Urban Heat Extremes Across the United States}}.
+\newblock \bibinfo{journal}{Earth's Future} \bibinfo{volume}{9},
+  \bibinfo{pages}{e2021EF002016}.
+\newblock \DOIprefix\doi{10.1029/2021ef002016}.
+%Type = Article
+\bibitem[{Blank and Deb(2020)}]{blank2020}
+\bibinfo{author}{Blank, J.}, \bibinfo{author}{Deb, K.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{Pymoo: Multi-Objective Optimization in Python}}.
+\newblock \bibinfo{journal}{IEEE Access} \bibinfo{volume}{8},
+  \bibinfo{pages}{89497--89509}.
+\newblock \DOIprefix\doi{10.1109/access.2020.2990567}.
+%Type = Article
+\bibitem[{Boeing(2017)}]{boeing2017}
+\bibinfo{author}{Boeing, G.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{OSMnx: New methods for acquiring, constructing,
+  analyzing, and visualizing complex street networks}}.
+\newblock \bibinfo{journal}{Computers, Environment and Urban Systems}
+  \bibinfo{volume}{65}, \bibinfo{pages}{126--139}.
+\newblock \DOIprefix\doi{10.1016/j.compenvurbsys.2017.05.004}.
+%Type = Article
+\bibitem[{Bowler et~al.(2010)Bowler, Buyung-Ali, Knight and
+  Pullin}]{bowler2010}
+\bibinfo{author}{Bowler, D.E.}, \bibinfo{author}{Buyung-Ali, L.},
+  \bibinfo{author}{Knight, T.M.}, \bibinfo{author}{Pullin, A.S.},
+  \bibinfo{year}{2010}.
+\newblock \bibinfo{title}{{Urban greening to cool towns and cities: A
+  systematic review of the empirical evidence}}.
+\newblock \bibinfo{journal}{Landscape and Urban Planning} \bibinfo{volume}{97},
+  \bibinfo{pages}{147--155}.
+\newblock \DOIprefix\doi{10.1016/j.landurbplan.2010.05.006}.
+%Type = Article
+\bibitem[{Briegel et~al.(2023)Briegel, Makansi, Brox, Matzarakis and
+  Christen}]{briegel2023}
+\bibinfo{author}{Briegel, F.}, \bibinfo{author}{Makansi, O.},
+  \bibinfo{author}{Brox, T.}, \bibinfo{author}{Matzarakis, A.},
+  \bibinfo{author}{Christen, A.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{Modelling long-term thermal comfort conditions in
+  urban environments using a deep convolutional encoder-decoder as a
+  computational shortcut}}.
+\newblock \bibinfo{journal}{Urban Climate} \bibinfo{volume}{47},
+  \bibinfo{pages}{101359}.
+\newblock \DOIprefix\doi{10.1016/j.uclim.2022.101359}.
+%Type = Article
+\bibitem[{Briegel et~al.(2024)Briegel, Wehrle, Schindler and
+  Christen}]{briegel2024}
+\bibinfo{author}{Briegel, F.}, \bibinfo{author}{Wehrle, J.},
+  \bibinfo{author}{Schindler, D.}, \bibinfo{author}{Christen, A.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{High-resolution multi-scaling of outdoor human
+  thermal comfort and its intra-urban variability based on machine learning}}.
+\newblock \bibinfo{journal}{Geoscientific Model Development}
+  \bibinfo{volume}{17}, \bibinfo{pages}{1667--1688}.
+\newblock \DOIprefix\doi{10.5194/gmd-17-1667-2024}.
+%Type = Misc
+\bibitem[{Brody et~al.(2021)Brody, Alon and Yahav}]{brody2022}
+\bibinfo{author}{Brody, S.}, \bibinfo{author}{Alon, U.},
+  \bibinfo{author}{Yahav, E.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{How Attentive are Graph Attention Networks?}}
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2105.14491}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2105.14491}.
+%Type = Article
+\bibitem[{Bröde et~al.(2012)Bröde, Fiala, Błażejczyk, Holmér, Jendritzky,
+  Kampmann, Tinz and Havenith}]{brode2012}
+\bibinfo{author}{Bröde, P.}, \bibinfo{author}{Fiala, D.},
+  \bibinfo{author}{Błażejczyk, K.}, \bibinfo{author}{Holmér, I.},
+  \bibinfo{author}{Jendritzky, G.}, \bibinfo{author}{Kampmann, B.},
+  \bibinfo{author}{Tinz, B.}, \bibinfo{author}{Havenith, G.},
+  \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{{Deriving the operational procedure for the Universal
+  Thermal Climate Index (UTCI)}}.
+\newblock \bibinfo{journal}{International Journal of Biometeorology}
+  \bibinfo{volume}{56}, \bibinfo{pages}{481--494}.
+\newblock \DOIprefix\doi{10.1007/s00484-011-0454-1}.
+%Type = Article
+\bibitem[{Chakraborty et~al.(2019)Chakraborty, Hsu, Manya and
+  Sheriff}]{chakraborty2019}
+\bibinfo{author}{Chakraborty, T.}, \bibinfo{author}{Hsu, A.},
+  \bibinfo{author}{Manya, D.}, \bibinfo{author}{Sheriff, G.},
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{{Disproportionately higher exposure to urban heat in
+  lower-income neighborhoods: a multi-city perspective}}.
+\newblock \bibinfo{journal}{Environmental Research Letters}
+  \bibinfo{volume}{14}, \bibinfo{pages}{105003}.
+\newblock \DOIprefix\doi{10.1088/1748-9326/ab3b99}.
+%Type = Article
+\bibitem[{Deb and Jain(2014)}]{deb2014}
+\bibinfo{author}{Deb, K.}, \bibinfo{author}{Jain, H.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{{An Evolutionary Many-Objective Optimization
+  Algorithm Using Reference-Point-Based Nondominated Sorting Approach, Part I:
+  Solving Problems With Box Constraints}}.
+\newblock \bibinfo{journal}{IEEE Transactions on Evolutionary Computation}
+  \bibinfo{volume}{18}, \bibinfo{pages}{577--601}.
+\newblock \DOIprefix\doi{10.1109/tevc.2013.2281535}.
+%Type = Article
+\bibitem[{Demuzere et~al.(2022)Demuzere, Kittner, Martilli, Mills, Moede,
+  Stewart, van Vliet and Bechtel}]{demuzere2022}
+\bibinfo{author}{Demuzere, M.}, \bibinfo{author}{Kittner, J.},
+  \bibinfo{author}{Martilli, A.}, \bibinfo{author}{Mills, G.},
+  \bibinfo{author}{Moede, C.}, \bibinfo{author}{Stewart, I.D.},
+  \bibinfo{author}{van Vliet, J.}, \bibinfo{author}{Bechtel, B.},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{{A global map of local climate zones to support earth
+  system modelling and urban-scale environmental science}}.
+\newblock \bibinfo{journal}{Earth System Science Data} \bibinfo{volume}{14},
+  \bibinfo{pages}{3835--3873}.
+\newblock \DOIprefix\doi{10.5194/essd-14-3835-2022}.
+%Type = Article
+\bibitem[{Erbs et~al.(1982)Erbs, Klein and Duffie}]{erbs1982}
+\bibinfo{author}{Erbs, D.}, \bibinfo{author}{Klein, S.},
+  \bibinfo{author}{Duffie, J.}, \bibinfo{year}{1982}.
+\newblock \bibinfo{title}{{Estimation of the diffuse radiation fraction for
+  hourly, daily and monthly-average global radiation}}.
+\newblock \bibinfo{journal}{Solar Energy} \bibinfo{volume}{28},
+  \bibinfo{pages}{293--302}.
+\newblock \DOIprefix\doi{10.1016/0038-092x(82)90302-4}.
+%Type = Misc
+\bibitem[{Fey and Lenssen(2019)}]{fey2019}
+\bibinfo{author}{Fey, M.}, \bibinfo{author}{Lenssen, J.E.},
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{{Fast Graph Representation Learning with PyTorch
+  Geometric}}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:1903.02428}.
+\newblock \DOIprefix\doi{10.48550/arXiv.1903.02428}.
+%Type = Misc
+\bibitem[{Gilmer et~al.(2017)Gilmer, Schoenholz, Riley, Vinyals and
+  Dahl}]{gilmer2017}
+\bibinfo{author}{Gilmer, J.}, \bibinfo{author}{Schoenholz, S.S.},
+  \bibinfo{author}{Riley, P.F.}, \bibinfo{author}{Vinyals, O.},
+  \bibinfo{author}{Dahl, G.E.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{Neural Message Passing for Quantum Chemistry}}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:1704.01212}.
+\newblock \DOIprefix\doi{10.48550/arXiv.1704.01212}.
+%Type = Misc
+\bibitem[{Hamilton et~al.(2017)Hamilton, Ying and Leskovec}]{hamilton2017}
+\bibinfo{author}{Hamilton, W.L.}, \bibinfo{author}{Ying, R.},
+  \bibinfo{author}{Leskovec, J.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{Inductive Representation Learning on Large Graphs}}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:1706.02216}.
+\newblock \DOIprefix\doi{10.48550/arXiv.1706.02216}.
+%Type = Article
+\bibitem[{Hersbach et~al.(2020)Hersbach, Bell, Berrisford, Hirahara, Horányi,
+  Muñoz‐Sabater, Nicolas, Peubey, Radu, Schepers, Simmons, Soci, Abdalla,
+  Abellan, Balsamo, Bechtold, Biavati, Bidlot, Bonavita, De~Chiara, Dahlgren,
+  Dee, Diamantakis, Dragani, Flemming, Forbes, Fuentes, Geer, Haimberger,
+  Healy, Hogan, Hólm, Janisková, Keeley, Laloyaux, Lopez, Lupu, Radnoti,
+  de~Rosnay, Rozum, Vamborg, Villaume and Thépaut}]{hersbach2020}
+\bibinfo{author}{Hersbach, H.}, \bibinfo{author}{Bell, B.},
+  \bibinfo{author}{Berrisford, P.}, \bibinfo{author}{Hirahara, S.},
+  \bibinfo{author}{Horányi, A.}, \bibinfo{author}{Muñoz‐Sabater, J.},
+  \bibinfo{author}{Nicolas, J.}, \bibinfo{author}{Peubey, C.},
+  \bibinfo{author}{Radu, R.}, \bibinfo{author}{Schepers, D.},
+  \bibinfo{author}{Simmons, A.}, \bibinfo{author}{Soci, C.},
+  \bibinfo{author}{Abdalla, S.}, \bibinfo{author}{Abellan, X.},
+  \bibinfo{author}{Balsamo, G.}, \bibinfo{author}{Bechtold, P.},
+  \bibinfo{author}{Biavati, G.}, \bibinfo{author}{Bidlot, J.},
+  \bibinfo{author}{Bonavita, M.}, \bibinfo{author}{De~Chiara, G.},
+  \bibinfo{author}{Dahlgren, P.}, \bibinfo{author}{Dee, D.},
+  \bibinfo{author}{Diamantakis, M.}, \bibinfo{author}{Dragani, R.},
+  \bibinfo{author}{Flemming, J.}, \bibinfo{author}{Forbes, R.},
+  \bibinfo{author}{Fuentes, M.}, \bibinfo{author}{Geer, A.},
+  \bibinfo{author}{Haimberger, L.}, \bibinfo{author}{Healy, S.},
+  \bibinfo{author}{Hogan, R.J.}, \bibinfo{author}{Hólm, E.},
+  \bibinfo{author}{Janisková, M.}, \bibinfo{author}{Keeley, S.},
+  \bibinfo{author}{Laloyaux, P.}, \bibinfo{author}{Lopez, P.},
+  \bibinfo{author}{Lupu, C.}, \bibinfo{author}{Radnoti, G.},
+  \bibinfo{author}{de~Rosnay, P.}, \bibinfo{author}{Rozum, I.},
+  \bibinfo{author}{Vamborg, F.}, \bibinfo{author}{Villaume, S.},
+  \bibinfo{author}{Thépaut, J.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{The ERA5 global reanalysis}}.
+\newblock \bibinfo{journal}{Quarterly Journal of the Royal Meteorological
+  Society} \bibinfo{volume}{146}, \bibinfo{pages}{1999--2049}.
+\newblock \DOIprefix\doi{10.1002/qj.3803}.
+%Type = Article
+\bibitem[{Holmgren et~al.(2018)Holmgren, Hansen and Mikofski}]{holmgren2018}
+\bibinfo{author}{Holmgren, W.F.}, \bibinfo{author}{Hansen, C.W.},
+  \bibinfo{author}{Mikofski, M.A.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{{pvlib python: a python package for modeling solar
+  energy systems}}.
+\newblock \bibinfo{journal}{Journal of Open Source Software}
+  \bibinfo{volume}{3}, \bibinfo{pages}{884}.
+\newblock \DOIprefix\doi{10.21105/joss.00884}.
+%Type = Article
+\bibitem[{Hsu et~al.(2021)Hsu, Sheriff, Chakraborty and Manya}]{hsu2021}
+\bibinfo{author}{Hsu, A.}, \bibinfo{author}{Sheriff, G.},
+  \bibinfo{author}{Chakraborty, T.}, \bibinfo{author}{Manya, D.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{Disproportionate exposure to urban heat island
+  intensity across major US cities}}.
+\newblock \bibinfo{journal}{Nature Communications} \bibinfo{volume}{12},
+  \bibinfo{pages}{2721}.
+\newblock \DOIprefix\doi{10.1038/s41467-021-22799-5}.
+%Type = Article
+\bibitem[{Kamath et~al.(2026)Kamath, Sudharsan, Singh, Wallenberg, Lindberg and
+  Niyogi}]{kamath2026}
+\bibinfo{author}{Kamath, H.G.}, \bibinfo{author}{Sudharsan, N.},
+  \bibinfo{author}{Singh, M.}, \bibinfo{author}{Wallenberg, N.},
+  \bibinfo{author}{Lindberg, F.}, \bibinfo{author}{Niyogi, D.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{SOLWEIG-GPU: GPU-Accelerated Thermal Comfort
+  Modeling Framework for Urban Digital Twins}}.
+\newblock \bibinfo{journal}{Journal of Open Source Software}
+  \bibinfo{volume}{11}, \bibinfo{pages}{9535}.
+\newblock \DOIprefix\doi{10.21105/joss.09535}.
+%Type = Article
+\bibitem[{Kim et~al.(2025)Kim, Choi, Panahi, Li and Kim}]{kim2025}
+\bibinfo{author}{Kim, J.}, \bibinfo{author}{Choi, S.}, \bibinfo{author}{Panahi,
+  M.}, \bibinfo{author}{Li, D.}, \bibinfo{author}{Kim, Y.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{Deep learning-based spatial optimization of green
+  and cool roof implementation for urban heat mitigation}}.
+\newblock \bibinfo{journal}{Journal of Environmental Management}
+  \bibinfo{volume}{383}, \bibinfo{pages}{125398}.
+\newblock \DOIprefix\doi{10.1016/j.jenvman.2025.125398}.
+%Type = Article
+\bibitem[{Kolaxidis et~al.(2025)Kolaxidis, Ludwig, Knoblauch, Fürle, Foshag,
+  Fendrich, Lautenbach and Zipf}]{kolaxidis2025}
+\bibinfo{author}{Kolaxidis, N.}, \bibinfo{author}{Ludwig, C.},
+  \bibinfo{author}{Knoblauch, S.}, \bibinfo{author}{Fürle, J.},
+  \bibinfo{author}{Foshag, K.}, \bibinfo{author}{Fendrich, S.},
+  \bibinfo{author}{Lautenbach, S.}, \bibinfo{author}{Zipf, A.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{Mitigating Heat Stress by Reducing Solar Exposure in
+  Pedestrian Routing}}.
+\newblock \bibinfo{journal}{Transactions in GIS} \bibinfo{volume}{29},
+  \bibinfo{pages}{e70110}.
+\newblock \DOIprefix\doi{10.1111/tgis.70110}.
+%Type = Article
+\bibitem[{Konarska et~al.(2014)Konarska, Lindberg, Larsson, Thorsson and
+  Holmer}]{konarska2014}
+\bibinfo{author}{Konarska, J.}, \bibinfo{author}{Lindberg, F.},
+  \bibinfo{author}{Larsson, A.}, \bibinfo{author}{Thorsson, S.},
+  \bibinfo{author}{Holmer, B.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{{Transmissivity of solar radiation through crowns of
+  single urban trees---application for outdoor thermal comfort modelling}}.
+\newblock \bibinfo{journal}{Theoretical and Applied Climatology}
+  \bibinfo{volume}{117}, \bibinfo{pages}{363--376}.
+\newblock \DOIprefix\doi{10.1007/s00704-013-1000-3}.
+%Type = Article
+\bibitem[{Kuras et~al.(2017)Kuras, Richardson, Calkins, Ebi, Hess, Kintziger,
+  Jagger, Middel, Scott, Spector, Uejio, Vanos, Zaitchik, Gohlke and
+  Hondula}]{kuras2017}
+\bibinfo{author}{Kuras, E.R.}, \bibinfo{author}{Richardson, M.B.},
+  \bibinfo{author}{Calkins, M.M.}, \bibinfo{author}{Ebi, K.L.},
+  \bibinfo{author}{Hess, J.J.}, \bibinfo{author}{Kintziger, K.W.},
+  \bibinfo{author}{Jagger, M.A.}, \bibinfo{author}{Middel, A.},
+  \bibinfo{author}{Scott, A.A.}, \bibinfo{author}{Spector, J.T.},
+  \bibinfo{author}{Uejio, C.K.}, \bibinfo{author}{Vanos, J.K.},
+  \bibinfo{author}{Zaitchik, B.F.}, \bibinfo{author}{Gohlke, J.M.},
+  \bibinfo{author}{Hondula, D.M.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{Opportunities and Challenges for Personal Heat
+  Exposure Research}}.
+\newblock \bibinfo{journal}{Environmental Health Perspectives}
+  \bibinfo{volume}{125}, \bibinfo{pages}{085001}.
+\newblock \DOIprefix\doi{10.1289/ehp556}.
+%Type = Article
+\bibitem[{Lachapelle et~al.(2023)Lachapelle, Scott~Krayenhoff, Middel, Coseo
+  and Warland}]{lachapelle2023}
+\bibinfo{author}{Lachapelle, J.A.}, \bibinfo{author}{Scott~Krayenhoff, E.},
+  \bibinfo{author}{Middel, A.}, \bibinfo{author}{Coseo, P.},
+  \bibinfo{author}{Warland, J.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{Maximizing the pedestrian radiative cooling benefit
+  per street tree}}.
+\newblock \bibinfo{journal}{Landscape and Urban Planning}
+  \bibinfo{volume}{230}, \bibinfo{pages}{104608}.
+\newblock \DOIprefix\doi{10.1016/j.landurbplan.2022.104608}.
+%Type = Article
+\bibitem[{Lee et~al.(2016)Lee, Mayer and Chen}]{lee2016}
+\bibinfo{author}{Lee, H.}, \bibinfo{author}{Mayer, H.}, \bibinfo{author}{Chen,
+  L.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{{Contribution of trees and grasslands to the
+  mitigation of human heat stress in a residential district of Freiburg,
+  Southwest Germany}}.
+\newblock \bibinfo{journal}{Landscape and Urban Planning}
+  \bibinfo{volume}{148}, \bibinfo{pages}{37--50}.
+\newblock \DOIprefix\doi{10.1016/j.landurbplan.2015.12.004}.
+%Type = Article
+\bibitem[{Lei et~al.(2018)Lei, G’Sell, Rinaldo, Tibshirani and
+  Wasserman}]{lei2018}
+\bibinfo{author}{Lei, J.}, \bibinfo{author}{G’Sell, M.},
+  \bibinfo{author}{Rinaldo, A.}, \bibinfo{author}{Tibshirani, R.J.},
+  \bibinfo{author}{Wasserman, L.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{{Distribution-Free Predictive Inference for
+  Regression}}.
+\newblock \bibinfo{journal}{Journal of the American Statistical Association}
+  \bibinfo{volume}{113}, \bibinfo{pages}{1094--1111}.
+\newblock \DOIprefix\doi{10.1080/01621459.2017.1307116}.
+%Type = Article
+\bibitem[{Lindberg et~al.(2018)Lindberg, Grimmond, Gabey, Huang, Kent, Sun,
+  Theeuwes, Järvi, Ward, Capel-Timms, Chang, Jonsson, Krave, Liu, Meyer,
+  Olofson, Tan, Wästberg, Xue and Zhang}]{lindberg2018}
+\bibinfo{author}{Lindberg, F.}, \bibinfo{author}{Grimmond, C.},
+  \bibinfo{author}{Gabey, A.}, \bibinfo{author}{Huang, B.},
+  \bibinfo{author}{Kent, C.W.}, \bibinfo{author}{Sun, T.},
+  \bibinfo{author}{Theeuwes, N.E.}, \bibinfo{author}{Järvi, L.},
+  \bibinfo{author}{Ward, H.C.}, \bibinfo{author}{Capel-Timms, I.},
+  \bibinfo{author}{Chang, Y.}, \bibinfo{author}{Jonsson, P.},
+  \bibinfo{author}{Krave, N.}, \bibinfo{author}{Liu, D.},
+  \bibinfo{author}{Meyer, D.}, \bibinfo{author}{Olofson, K.F.G.},
+  \bibinfo{author}{Tan, J.}, \bibinfo{author}{Wästberg, D.},
+  \bibinfo{author}{Xue, L.}, \bibinfo{author}{Zhang, Z.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{{Urban Multi-scale Environmental Predictor (UMEP): An
+  integrated tool for city-based climate services}}.
+\newblock \bibinfo{journal}{Environmental Modelling \& Software}
+  \bibinfo{volume}{99}, \bibinfo{pages}{70--87}.
+\newblock \DOIprefix\doi{10.1016/j.envsoft.2017.09.020}.
+%Type = Article
+\bibitem[{Lindberg and Grimmond(2011)}]{lindberg2011}
+\bibinfo{author}{Lindberg, F.}, \bibinfo{author}{Grimmond, C.S.B.},
+  \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{{The influence of vegetation and building morphology
+  on shadow patterns and mean radiant temperatures in urban areas: model
+  development and evaluation}}.
+\newblock \bibinfo{journal}{Theoretical and Applied Climatology}
+  \bibinfo{volume}{105}, \bibinfo{pages}{311--323}.
+\newblock \DOIprefix\doi{10.1007/s00704-010-0382-8}.
+%Type = Article
+\bibitem[{Lindberg et~al.(2008)Lindberg, Holmer and Thorsson}]{lindberg2008}
+\bibinfo{author}{Lindberg, F.}, \bibinfo{author}{Holmer, B.},
+  \bibinfo{author}{Thorsson, S.}, \bibinfo{year}{2008}.
+\newblock \bibinfo{title}{{SOLWEIG 1.0 -- Modelling spatial variations of 3D
+  radiant fluxes and mean radiant temperature in complex urban settings}}.
+\newblock \bibinfo{journal}{International Journal of Biometeorology}
+  \bibinfo{volume}{52}, \bibinfo{pages}{697--713}.
+\newblock \DOIprefix\doi{10.1007/s00484-008-0162-7}.
+%Type = Article
+\bibitem[{Locke et~al.(2021)Locke, Hall, Grove, Pickett, Ogden, Aoki, Boone and
+  O’Neil-Dunne}]{locke2021}
+\bibinfo{author}{Locke, D.H.}, \bibinfo{author}{Hall, B.},
+  \bibinfo{author}{Grove, J.M.}, \bibinfo{author}{Pickett, S.T.A.},
+  \bibinfo{author}{Ogden, L.A.}, \bibinfo{author}{Aoki, C.},
+  \bibinfo{author}{Boone, C.G.}, \bibinfo{author}{O’Neil-Dunne, J.P.M.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{Residential housing segregation and urban tree
+  canopy in 37 US Cities}}.
+\newblock \bibinfo{journal}{npj Urban Sustainability} \bibinfo{volume}{1},
+  \bibinfo{pages}{15}.
+\newblock \DOIprefix\doi{10.1038/s42949-021-00022-0}.
+%Type = Misc
+\bibitem[{Loshchilov and Hutter(2017)}]{loshchilov2019}
+\bibinfo{author}{Loshchilov, I.}, \bibinfo{author}{Hutter, F.},
+  \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{Decoupled Weight Decay Regularization}}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:1711.05101}.
+\newblock \DOIprefix\doi{10.48550/arXiv.1711.05101}.
+%Type = Article
+\bibitem[{McDonald et~al.(2021)McDonald, Biswas, Sachar, Housman, Boucher,
+  Balk, Nowak, Spotswood, Stanley and Leyk}]{mcdonald2021}
+\bibinfo{author}{McDonald, R.I.}, \bibinfo{author}{Biswas, T.},
+  \bibinfo{author}{Sachar, C.}, \bibinfo{author}{Housman, I.},
+  \bibinfo{author}{Boucher, T.M.}, \bibinfo{author}{Balk, D.},
+  \bibinfo{author}{Nowak, D.}, \bibinfo{author}{Spotswood, E.},
+  \bibinfo{author}{Stanley, C.K.}, \bibinfo{author}{Leyk, S.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{The tree cover and temperature disparity in US
+  urbanized areas: Quantifying the association with income across 5,723
+  communities}}.
+\newblock \bibinfo{journal}{PLOS ONE} \bibinfo{volume}{16},
+  \bibinfo{pages}{e0249715}.
+\newblock \DOIprefix\doi{10.1371/journal.pone.0249715}.
+%Type = Article
+\bibitem[{Middel et~al.(2021)Middel, AlKhaled, Schneider, Hagen and
+  Coseo}]{middel2021}
+\bibinfo{author}{Middel, A.}, \bibinfo{author}{AlKhaled, S.},
+  \bibinfo{author}{Schneider, F.A.}, \bibinfo{author}{Hagen, B.},
+  \bibinfo{author}{Coseo, P.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{50 Grades of Shade}}.
+\newblock \bibinfo{journal}{Bulletin of the American Meteorological Society}
+  \bibinfo{volume}{102}, \bibinfo{pages}{E1805--E1820}.
+\newblock \DOIprefix\doi{10.1175/bams-d-20-0193.1}.
+%Type = Article
+\bibitem[{Middel et~al.(2016)Middel, Selover, Hagen and Chhetri}]{middel2016}
+\bibinfo{author}{Middel, A.}, \bibinfo{author}{Selover, N.},
+  \bibinfo{author}{Hagen, B.}, \bibinfo{author}{Chhetri, N.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{{Impact of shade on outdoor thermal comfort---a
+  seasonal field study in Tempe, Arizona}}.
+\newblock \bibinfo{journal}{International Journal of Biometeorology}
+  \bibinfo{volume}{60}, \bibinfo{pages}{1849--1861}.
+\newblock \DOIprefix\doi{10.1007/s00484-016-1172-5}.
+%Type = Article
+\bibitem[{Nemhauser et~al.(1978)Nemhauser, Wolsey and Fisher}]{nemhauser1978}
+\bibinfo{author}{Nemhauser, G.L.}, \bibinfo{author}{Wolsey, L.A.},
+  \bibinfo{author}{Fisher, M.L.}, \bibinfo{year}{1978}.
+\newblock \bibinfo{title}{{An analysis of approximations for maximizing
+  submodular set functions---I}}.
+\newblock \bibinfo{journal}{Mathematical Programming} \bibinfo{volume}{14},
+  \bibinfo{pages}{265--294}.
+\newblock \DOIprefix\doi{10.1007/bf01588971}.
+%Type = Misc
+\bibitem[{{Open-Meteo}(2026)}]{openmeteo2026}
+\bibinfo{author}{{Open-Meteo}}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Open-Meteo Historical Weather API (ERA5-based)}}.
+\newblock \bibinfo{howpublished}{\url{https://open-meteo.com}}.
+\newblock \bibinfo{note}{Accessed 2026-11-25}.
+%Type = Misc
+\bibitem[{{OpenStreetMap contributors}(2026)}]{osm2026}
+\bibinfo{author}{{OpenStreetMap contributors}}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{OpenStreetMap}}.
+\newblock \bibinfo{howpublished}{\url{https://www.openstreetmap.org}}.
+\newblock \bibinfo{note}{Accessed 2026-11-25}.
+%Type = Misc
+\bibitem[{{Overture Maps Foundation}(2026)}]{overture2026}
+\bibinfo{author}{{Overture Maps Foundation}}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Overture Maps: open map data (buildings,
+  transportation, places, base themes)}}.
+\newblock \bibinfo{howpublished}{\url{https://overturemaps.org}}.
+\newblock \bibinfo{note}{Accessed 2026-11-25}.
+%Type = Article
+\bibitem[{Peters et~al.(2022)Peters, Dukai, Vitalis, van Liempt and
+  Stoter}]{peters2022}
+\bibinfo{author}{Peters, R.}, \bibinfo{author}{Dukai, B.},
+  \bibinfo{author}{Vitalis, S.}, \bibinfo{author}{van Liempt, J.},
+  \bibinfo{author}{Stoter, J.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{{Automated 3D Reconstruction of LoD2 and LoD1 Models
+  for All 10 Million Buildings of the Netherlands}}.
+\newblock \bibinfo{journal}{Photogrammetric Engineering \& Remote Sensing}
+  \bibinfo{volume}{88}, \bibinfo{pages}{165--170}.
+\newblock \DOIprefix\doi{10.14358/pers.21-00032r2}.
+%Type = Misc
+\bibitem[{Pfaff et~al.(2020)Pfaff, Fortunato, Sanchez-Gonzalez and
+  Battaglia}]{pfaff2021}
+\bibinfo{author}{Pfaff, T.}, \bibinfo{author}{Fortunato, M.},
+  \bibinfo{author}{Sanchez-Gonzalez, A.}, \bibinfo{author}{Battaglia, P.W.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{Learning Mesh-Based Simulation with Graph
+  Networks}}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2010.03409}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2010.03409}.
+%Type = Article
+\bibitem[{Prata(1996)}]{prata1996}
+\bibinfo{author}{Prata, A.J.}, \bibinfo{year}{1996}.
+\newblock \bibinfo{title}{{A new long-wave formula for estimating downward
+  clear-sky radiation at the surface}}.
+\newblock \bibinfo{journal}{Quarterly Journal of the Royal Meteorological
+  Society} \bibinfo{volume}{122}, \bibinfo{pages}{1127--1151}.
+\newblock \DOIprefix\doi{10.1002/qj.49712253306}.
+%Type = Article
+\bibitem[{Rahman et~al.(2020)Rahman, Stratopoulos, Moser-Reischl, Zölch,
+  Häberle, Rötzer, Pretzsch and Pauleit}]{rahman2020}
+\bibinfo{author}{Rahman, M.A.}, \bibinfo{author}{Stratopoulos, L.M.},
+  \bibinfo{author}{Moser-Reischl, A.}, \bibinfo{author}{Zölch, T.},
+  \bibinfo{author}{Häberle, K.H.}, \bibinfo{author}{Rötzer, T.},
+  \bibinfo{author}{Pretzsch, H.}, \bibinfo{author}{Pauleit, S.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{Traits of trees for cooling urban heat islands: A
+  meta-analysis}}.
+\newblock \bibinfo{journal}{Building and Environment} \bibinfo{volume}{170},
+  \bibinfo{pages}{106606}.
+\newblock \DOIprefix\doi{10.1016/j.buildenv.2019.106606}.
+%Type = Article
+\bibitem[{Ratti and Richens(2004)}]{ratti2004}
+\bibinfo{author}{Ratti, C.}, \bibinfo{author}{Richens, P.},
+  \bibinfo{year}{2004}.
+\newblock \bibinfo{title}{{Raster Analysis of Urban Form}}.
+\newblock \bibinfo{journal}{Environment and Planning B: Planning and Design}
+  \bibinfo{volume}{31}, \bibinfo{pages}{297--309}.
+\newblock \DOIprefix\doi{10.1068/b2665}.
+%Type = Article
+\bibitem[{Reda and Andreas(2004)}]{reda2004}
+\bibinfo{author}{Reda, I.}, \bibinfo{author}{Andreas, A.},
+  \bibinfo{year}{2004}.
+\newblock \bibinfo{title}{{Solar position algorithm for solar radiation
+  applications}}.
+\newblock \bibinfo{journal}{Solar Energy} \bibinfo{volume}{76},
+  \bibinfo{pages}{577--589}.
+\newblock \DOIprefix\doi{10.1016/j.solener.2003.12.003}.
+%Type = Article
+\bibitem[{Sanchez and Reames(2019)}]{sanchez2019}
+\bibinfo{author}{Sanchez, L.}, \bibinfo{author}{Reames, T.G.},
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{{Cooling Detroit: A socio-spatial analysis of equity
+  in green roofs as an urban heat island mitigation strategy}}.
+\newblock \bibinfo{journal}{Urban Forestry \& Urban Greening}
+  \bibinfo{volume}{44}, \bibinfo{pages}{126331}.
+\newblock \DOIprefix\doi{10.1016/j.ufug.2019.04.014}.
+%Type = Misc
+\bibitem[{Schrodi et~al.(2023)Schrodi, Briegel, Argus, Christen and
+  Brox}]{schrodi2023}
+\bibinfo{author}{Schrodi, S.}, \bibinfo{author}{Briegel, F.},
+  \bibinfo{author}{Argus, M.}, \bibinfo{author}{Christen, A.},
+  \bibinfo{author}{Brox, T.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{Climate-sensitive Urban Planning through
+  Optimization of Tree Placements}}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2310.05691}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2310.05691}.
+%Type = Article
+\bibitem[{Schwaab et~al.(2021)Schwaab, Meier, Mussetti, Seneviratne, Bürgi and
+  Davin}]{schwaab2021}
+\bibinfo{author}{Schwaab, J.}, \bibinfo{author}{Meier, R.},
+  \bibinfo{author}{Mussetti, G.}, \bibinfo{author}{Seneviratne, S.},
+  \bibinfo{author}{Bürgi, C.}, \bibinfo{author}{Davin, E.L.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{The role of urban trees in reducing land surface
+  temperatures in European cities}}.
+\newblock \bibinfo{journal}{Nature Communications} \bibinfo{volume}{12},
+  \bibinfo{pages}{6763}.
+\newblock \DOIprefix\doi{10.1038/s41467-021-26768-w}.
+%Type = Article
+\bibitem[{Schwarz et~al.(2015)Schwarz, Fragkias, Boone, Zhou, McHale, Grove,
+  O’Neil-Dunne, McFadden, Buckley, Childers, Ogden, Pincetl, Pataki, Whitmer
+  and Cadenasso}]{schwarz2015}
+\bibinfo{author}{Schwarz, K.}, \bibinfo{author}{Fragkias, M.},
+  \bibinfo{author}{Boone, C.G.}, \bibinfo{author}{Zhou, W.},
+  \bibinfo{author}{McHale, M.}, \bibinfo{author}{Grove, J.M.},
+  \bibinfo{author}{O’Neil-Dunne, J.}, \bibinfo{author}{McFadden, J.P.},
+  \bibinfo{author}{Buckley, G.L.}, \bibinfo{author}{Childers, D.},
+  \bibinfo{author}{Ogden, L.}, \bibinfo{author}{Pincetl, S.},
+  \bibinfo{author}{Pataki, D.}, \bibinfo{author}{Whitmer, A.},
+  \bibinfo{author}{Cadenasso, M.L.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{{Trees Grow on Money: Urban Tree Canopy Cover and
+  Environmental Justice}}.
+\newblock \bibinfo{journal}{PLOS ONE} \bibinfo{volume}{10},
+  \bibinfo{pages}{e0122051}.
+\newblock \DOIprefix\doi{10.1371/journal.pone.0122051}.
+%Type = Article
+\bibitem[{Sevtsuk(2021)}]{sevtsuk2021}
+\bibinfo{author}{Sevtsuk, A.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{Estimating Pedestrian Flows on Street Networks}}.
+\newblock \bibinfo{journal}{Journal of the American Planning Association}
+  \bibinfo{volume}{87}, \bibinfo{pages}{512--526}.
+\newblock \DOIprefix\doi{10.1080/01944363.2020.1864758}.
+%Type = Article
+\bibitem[{Shorrocks(1980)}]{shorrocks1980}
+\bibinfo{author}{Shorrocks, A.F.}, \bibinfo{year}{1980}.
+\newblock \bibinfo{title}{{The Class of Additively Decomposable Inequality
+  Measures}}.
+\newblock \bibinfo{journal}{Econometrica} \bibinfo{volume}{48},
+  \bibinfo{pages}{613}.
+\newblock \DOIprefix\doi{10.2307/1913126}.
+%Type = Article
+\bibitem[{Stewart and Oke(2012)}]{stewart2012}
+\bibinfo{author}{Stewart, I.D.}, \bibinfo{author}{Oke, T.R.},
+  \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{{Local Climate Zones for Urban Temperature Studies}}.
+\newblock \bibinfo{journal}{Bulletin of the American Meteorological Society}
+  \bibinfo{volume}{93}, \bibinfo{pages}{1879--1900}.
+\newblock \DOIprefix\doi{10.1175/bams-d-11-00019.1}.
+%Type = Article
+\bibitem[{Tartarini and Schiavon(2020)}]{tartarini2020}
+\bibinfo{author}{Tartarini, F.}, \bibinfo{author}{Schiavon, S.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{pythermalcomfort: A Python package for thermal
+  comfort research}}.
+\newblock \bibinfo{journal}{SoftwareX} \bibinfo{volume}{12},
+  \bibinfo{pages}{100578}.
+\newblock \DOIprefix\doi{10.1016/j.softx.2020.100578}.
+%Type = Article
+\bibitem[{Thorsson et~al.(2007)Thorsson, Lindberg, Eliasson and
+  Holmer}]{thorsson2007}
+\bibinfo{author}{Thorsson, S.}, \bibinfo{author}{Lindberg, F.},
+  \bibinfo{author}{Eliasson, I.}, \bibinfo{author}{Holmer, B.},
+  \bibinfo{year}{2007}.
+\newblock \bibinfo{title}{{Different methods for estimating the mean radiant
+  temperature in an outdoor urban setting}}.
+\newblock \bibinfo{journal}{International Journal of Climatology}
+  \bibinfo{volume}{27}, \bibinfo{pages}{1983--1993}.
+\newblock \DOIprefix\doi{10.1002/joc.1537}.
+%Type = Article
+\bibitem[{Tolan et~al.(2024)Tolan, Yang, Nosarzewski, Couairon, Vo, Brandt,
+  Spore, Majumdar, Haziza, Vamaraju, Moutakanni, Bojanowski, Johns, White,
+  Tiecke and Couprie}]{tolan2024}
+\bibinfo{author}{Tolan, J.}, \bibinfo{author}{Yang, H.I.},
+  \bibinfo{author}{Nosarzewski, B.}, \bibinfo{author}{Couairon, G.},
+  \bibinfo{author}{Vo, H.V.}, \bibinfo{author}{Brandt, J.},
+  \bibinfo{author}{Spore, J.}, \bibinfo{author}{Majumdar, S.},
+  \bibinfo{author}{Haziza, D.}, \bibinfo{author}{Vamaraju, J.},
+  \bibinfo{author}{Moutakanni, T.}, \bibinfo{author}{Bojanowski, P.},
+  \bibinfo{author}{Johns, T.}, \bibinfo{author}{White, B.},
+  \bibinfo{author}{Tiecke, T.}, \bibinfo{author}{Couprie, C.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{Very high resolution canopy height maps from RGB
+  imagery using self-supervised vision transformer and convolutional decoder
+  trained on aerial lidar}}.
+\newblock \bibinfo{journal}{Remote Sensing of Environment}
+  \bibinfo{volume}{300}, \bibinfo{pages}{113888}.
+\newblock \DOIprefix\doi{10.1016/j.rse.2023.113888}.
+%Type = Misc
+\bibitem[{Vu(2025)}]{vu2025}
+\bibinfo{author}{Vu, T.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{Hot Hém: Sài Gòn Giũa Cái Nóng Hông Còng
+  Bàng -- Saigon in Unequal Heat}}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2512.11896}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2512.11896}.
+%Type = Article
+\bibitem[{Wallenberg et~al.(2022)Wallenberg, Lindberg and
+  Rayner}]{wallenberg2022}
+\bibinfo{author}{Wallenberg, N.}, \bibinfo{author}{Lindberg, F.},
+  \bibinfo{author}{Rayner, D.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{{Locating trees to mitigate outdoor radiant load of
+  humans in urban areas using a metaheuristic hill-climbing algorithm –
+  introducing TreePlanter v1.0}}.
+\newblock \bibinfo{journal}{Geoscientific Model Development}
+  \bibinfo{volume}{15}, \bibinfo{pages}{1107--1128}.
+\newblock \DOIprefix\doi{10.5194/gmd-15-1107-2022}.
+%Type = Misc
+\bibitem[{Xin et~al.(2025)Xin, Huang, Li, Zhong and Yao}]{xin2025}
+\bibinfo{author}{Xin, W.}, \bibinfo{author}{Huang, C.}, \bibinfo{author}{Li,
+  P.}, \bibinfo{author}{Zhong, J.}, \bibinfo{author}{Yao, J.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{UrbanGraph: Physics-Informed Spatio-Temporal Dynamic
+  Heterogeneous Graphs for Urban Microclimate Prediction}}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2510.00457}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2510.00457}. \bibinfo{note}{{P}ublished
+  at ICLR 2026}.
+%Type = Article
+\bibitem[{Yu et~al.(2024)Yu, Li, Huang and Sharma}]{yu2024}
+\bibinfo{author}{Yu, Y.}, \bibinfo{author}{Li, P.}, \bibinfo{author}{Huang,
+  D.}, \bibinfo{author}{Sharma, A.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{Street-level temperature estimation using graph
+  neural networks: Performance, feature embedding and interpretability}}.
+\newblock \bibinfo{journal}{Urban Climate} \bibinfo{volume}{56},
+  \bibinfo{pages}{102003}.
+\newblock \DOIprefix\doi{10.1016/j.uclim.2024.102003}.
+%Type = Article
+\bibitem[{Zhao et~al.(2018)Zhao, Sailor and Wentz}]{zhao2018}
+\bibinfo{author}{Zhao, Q.}, \bibinfo{author}{Sailor, D.J.},
+  \bibinfo{author}{Wentz, E.A.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{{Impact of tree locations and arrangements on outdoor
+  microclimates and human thermal comfort in an urban residential
+  environment}}.
+\newblock \bibinfo{journal}{Urban Forestry \& Urban Greening}
+  \bibinfo{volume}{32}, \bibinfo{pages}{81--91}.
+\newblock \DOIprefix\doi{10.1016/j.ufug.2018.03.022}.
+%Type = Article
+\bibitem[{Ziter et~al.(2019)Ziter, Pedersen, Kucharik and Turner}]{ziter2019}
+\bibinfo{author}{Ziter, C.D.}, \bibinfo{author}{Pedersen, E.J.},
+  \bibinfo{author}{Kucharik, C.J.}, \bibinfo{author}{Turner, M.G.},
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{{Scale-dependent interactions between tree canopy
+  cover and impervious surfaces reduce daytime urban heat during summer}}.
+\newblock \bibinfo{journal}{Proceedings of the National Academy of Sciences}
+  \bibinfo{volume}{116}, \bibinfo{pages}{7575--7580}.
+\newblock \DOIprefix\doi{10.1073/pnas.1817561116}.
+
+\end{thebibliography}
