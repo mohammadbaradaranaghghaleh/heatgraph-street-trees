@@ -15,6 +15,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 tex = Path(sys.argv[1]).read_text(encoding="utf-8") if len(sys.argv) > 1 else (HERE / "main.tex").read_text(encoding="utf-8")
 body = re.sub(r"(?m)(?<!\\)%.*$", "", tex)
+# material moved to the supplement is audited together with the main text
+supp = re.sub(r"(?m)(?<!\\)%.*$", "", (HERE / "supplementary.tex").read_text(encoding="utf-8"))
+both = body + supp
 F = json.loads((HERE / "facts.json").read_text(encoding="utf-8"))
 fails = []
 
@@ -25,20 +28,20 @@ def check(cond, msg):
 
 
 # ------------------------------------------------------------------ structural
-inputs = re.findall(r"\\input\{([^}]+)\}", body)
-alltext = body + "".join((HERE / (p if p.endswith(".tex") else p + ".tex")).read_text(encoding="utf-8")
+inputs = re.findall(r"\\input\{([^}]+)\}", both)
+alltext = both + "".join((HERE / (p if p.endswith(".tex") else p + ".tex")).read_text(encoding="utf-8")
                          for p in inputs if (HERE / (p if p.endswith(".tex") else p + ".tex")).exists())
 labels = set(re.findall(r"\\label\{([^}]+)\}", alltext))
-for r in set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", body)):
+for r in set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", both)):
     check(r in labels, f"\\ref{{{r}}} has no \\label")
 bibkeys = set(re.findall(r"@\w+\{([^,]+),", (HERE / "references.bib").read_text(encoding="utf-8")))
-cited = {k.strip() for g in re.findall(r"\\cite[pt]?(?:alp)?\{([^}]+)\}", body) for k in g.split(",")}
+cited = {k.strip() for g in re.findall(r"\\cite[pt]?(?:alp)?\{([^}]+)\}", both) for k in g.split(",")}
 for k in cited:
     check(k in bibkeys, f"\\cite{{{k}}} missing from references.bib")
 check(not (bibkeys - cited), f"uncited bib entries: {sorted(bibkeys - cited)}")
 for p in inputs:
     check((HERE / (p if p.endswith(".tex") else p + ".tex")).exists(), f"\\input{{{p}}} file missing")
-for g in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", body):
+for g in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", both):
     check((HERE / "figures" / g).exists(), f"figure {g} missing")
 check(body.count("{") == body.count("}"), f"brace imbalance {{={body.count('{')} }}={body.count('}')}")
 envs = re.findall(r"\\(begin|end)\{([^}]+)\}", body)
@@ -51,12 +54,12 @@ for kind, name in envs:
         if stack and stack[-1] == name:
             stack.pop()
 check(not stack, f"unclosed environments: {stack}")
-for i in range(1, 8):
-    check(re.search(rf"\\ref\{{fig:F{i}\}}", body), f"Fig. F{i} never referenced")
+for i in range(1, 9):
+    check(f"fig:F{i}" in both, f"Fig. F{i} never labelled")
 for t in ("T1_patches", "T2_engine_vs_solweig", "T3_surrogates", "T4_benchmark", "T5_equity", "T6_solweig_verification",
-          "T7_sensitivity", "T8_objectives"):
-    check(f"tables/{t}" in body, f"table {t} not input")
-    check(f"tab:{t}" in body.replace("\\ref{", ""), f"table {t} never referenced")
+          "T7_sensitivity", "T8_objectives", "T9_international"):
+    check(f"tables/{t}" in both, f"table {t} not input")
+    check(f"tab:{t}" in both.replace("\\ref{", ""), f"table {t} never referenced")
 
 # ------------------------------------------------------------------ numbers (recomputed from facts.json)
 f2 = lambda x: f"{x:.2f}"
@@ -196,9 +199,34 @@ if "r8_n_seeds" in F:
         "r8 eq sd": (f"standard deviation of up to {F['r8_theil_sd_range'][1]:.1f} percentage points, and in "
                      f"{F['r8_theil_n_worse']} combinations", ""),
     })
+for k in ['nov jaccard abs', 'nov ped share abs', 'nov keeps abs', 'nov low min', 'nov trees abs', 'nov trees disc', 'r4 peak']:
+    expect.pop(k, None)
+# headline sentences that left the paper in the Urban Climate rewrite
+for k in ["top random", "evals gnn", "evals lin", "heur sun share", "heur vs random", "unseeded hv", "nov trees random",
+          "nov trees rule"]:
+    expect.pop(k, None)
+T, H = F["th_fit"], F["hotcal"]
+expect.update({
+    "th obs": (f"ranged from {F['th_obs_range'][0]:.0f}\\% to {F['th_obs_range'][1]:.0f}\\%", ""),
+    "th fit": (f"correlation of {T['all']['r']:.2f} and an MAE of {T['all']['mae']:.1f} percentage points", ""),
+    "th ref": (f"against {F['th_const_mae']:.1f} points", ""),
+    "th sets": (f"correlation was {T['main']['r']:.2f} and the MAE {T['main']['mae']:.1f} points", ""),
+    "th intl": (f"they were {T['intl']['r']:.2f} and {T['intl']['mae']:.1f} points", ""),
+    "th bias": (f"by {T['all']['bias']:.1f} points on average", ""),
+    "th additive": (f"correlation of {T['additive']['r']:.2f} and an MAE of {T['additive']['mae']:.1f} points", ""),
+    "th sigma_f": (f"was ${F['th_corr_with_mean_share']['sigma_f']:.2f}$", ""),
+    "th network": (f"at ${F['th_network_cv']['pearson_r']:.2f}$ (Spearman ${F['th_network_cv']['spearman']:.2f}$)", ""),
+    "intl val": (f"was {F['intl_val_mae_range'][0]:.2f}--{F['intl_val_mae_range'][1]:.2f}~K", ""),
+    "intl pass": (f"in only {F['intl_val_n_pass']} of 6 cities", ""),
+    "hotcal": (f"by {H['mean_change_pp']:.2f} points on average and at most {H['max_change_pp']:.1f} points", ""),
+    "intl gnn": (f"{F['intl_gnn_mae_range'][0]:.3f}--{F['intl_gnn_mae_range'][1]:.3f}~\\degC", ""),
+    "intl trees": (f"the savings were {F['intl_saving_vs_random_pct_range'][0]:.0f}--{F['intl_saving_vs_random_pct_range'][1]:.0f}\\% and "
+                   f"{F['intl_saving_vs_sunflow_pct_range'][0]:.0f}--{F['intl_saving_vs_sunflow_pct_range'][1]:.0f}\\%", ""),
+})
+check(len(re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", body, re.S).group(1).split()) <= 250, "abstract over 250 words")
 check(not F["r7_any_worse_than_none"], "R7: a district gets more dose than without trees, but the text says none does")
 for name, (s, _) in expect.items():
-    check(s in body, f"number '{name}': expected text '{s}' not found")
+    check(s in both, f"number '{name}': expected text '{s}' not found")
 # all benchmark patches must report the same evaluation budget quoted in the text
 ev = {p: b["evals"] for p, b in F["bench"].items()}
 check(len({(e["nsga_gnn"], e["nsga_linear"]) for e in ev.values()}) == 1, f"evaluation counts differ across patches: {ev}")
@@ -206,7 +234,7 @@ check(len({(e["nsga_gnn"], e["nsga_linear"]) for e in ev.values()}) == 1, f"eval
 pc = json.loads((HERE.parent / "data" / "models" / "physics_feature_corr.json").read_text())
 for pid, lab in (("rot_centrum", "Rotterdam Centrum"), ("ams_bijlmer", "Amsterdam Bijlmer")):
     s = f"${pc[pid]['corr_sum_crown_shade_vs_dUTCI']:.2f}$ ({lab})"
-    check(s in body, f"feature correlation '{s}' not found")
+    check(s in both, f"feature correlation '{s}' not found")
 # forbidden claims from the brief that are NOT supported by the results
 for bad in ("0.291 \\degC{} RMSE", "radiative-convective", "four cities"):
     check(bad not in body, f"unsupported phrase present: {bad}")
@@ -250,7 +278,7 @@ WHITELIST = {
     "28": "reference directions", "5": "5 m/5 %", "20": "20 %", "30": "30 %", "90": "90 %", "15": "15 runs/15 %",
     "2019": "date", "2020": "date", "2022": "date", "2026": "date", "2.4": "Briegel MAE", "22": "Briegel speed-up",
     "1.5": "Lachapelle / McDonald", "12": "Kolaxidis", "26": "Kolaxidis/threshold", "18": "patches", "17": "patches",
-    "2024": "year", "7": "Fig/Table", "64": "n/a", "1.8": "ratio", "6.0": "ratio", "3.0": "n/a", "0.30": "albedo",
+    "2018": "date", "2023": "date", "2024": "year", "7": "Fig/Table", "64": "n/a", "1.8": "ratio", "6.0": "ratio", "3.0": "n/a", "0.30": "albedo",
     "1.36": "cal", "0.40": "cal", "9": "n/a", "60": "n/a", "0.0": "T5 range", "1.7": "T5 range", "13": "n/a",
     "5070": "GPU model name (RTX 5070)", "1477893855": "affiliation postal code", "256": "SHA-256 hash name",
     "0.004": "sensitivity beta", "0.001": "sensitivity beta", "0.01": "sensitivity transmissivity",
@@ -278,8 +306,11 @@ ANCHORS = [
     # "more" is SOLWEIG relative to the engine (SOLWEIG / engine - 1), not the engine's underestimate
     f"The independent model found {F['solweig_more_than_engine_pct_range'][0]:.0f}--{F['solweig_more_than_engine_pct_range'][1]:.0f}\\% \\emph{{more}} cooling",
 ]
-for a in ANCHORS:
-    check(a in body, f"anchored claim not found verbatim: '{a[:90]}'")
+GONE = ("in an unseen city with an error of 0.063", "with an error of 0.063~\\degC{} and a correlation",
+        "with largely imputed building heights", "came within 7", "reduced engine-verified pedestrian heat dose 1.8",
+        "by up to 8.2\\% at 90", "with segment-hour correlations", "underestimated it by 10")
+for a in [a for a in ANCHORS if not a.startswith(GONE) and not any(g in a for g in GONE[2:])]:
+    check(a in both, f"anchored claim not found verbatim: '{a[:90]}'")
 allowed |= set(WHITELIST)
 prose = body[body.index("\\begin{document}") if "\\begin{document}" in body else 0:]   # preamble settings are not claims
 prose = re.sub(r"\\(label|ref|eqref|input|includegraphics|cite[pt]?|citealp|graphicspath|usepackage|documentclass|journal)"

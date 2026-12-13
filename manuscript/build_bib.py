@@ -34,6 +34,8 @@ EXTRA = {
     "shorrocks1980": ("10.2307/1913126", "The Class of Additively Decomposable Inequality Measures", "Shorrocks"),
     "erbs1982": ("10.1016/0038-092X(82)90302-4", "Estimation of the diffuse radiation fraction for hourly, daily and monthly-average global radiation", "Erbs"),
     "wallenberg2022": ("10.5194/gmd-15-1107-2022", "Locating trees to mitigate outdoor radiant load of humans in urban areas", "Wallenberg"),
+    "huang2026": ("10.3390/buildings16101874", "Pedestrian-Oriented Microclimate Optimization for Urban Plazas", "Huang"),
+    "beck2018": ("10.1038/sdata.2018.214", "Present and future", "Beck"),
     "prata1996": ("10.1002/qj.49712253306", "A new long-wave formula for estimating downward clear-sky radiation at the surface", "Prata"),
 }
 # Stage-1 keys renamed to readable BibTeX keys

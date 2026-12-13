@@ -38,8 +38,14 @@ def sha(p: Path) -> str:
     return h.hexdigest()
 
 
+def frozen_record(pid: str) -> dict:
+    """International patches (gl_*) have their own hash record; the paper's frozen record stays untouched."""
+    name = "FROZEN_global.json" if pid.startswith("gl_") else "FROZEN.json"
+    return json.loads((DATA_DIR / "raw" / name).read_text(encoding="utf-8"))
+
+
 def check_frozen(pid: str) -> dict:
-    frozen = json.loads((DATA_DIR / "raw" / "FROZEN.json").read_text(encoding="utf-8"))
+    frozen = frozen_record(pid)
     entry = frozen["patches"].get(pid)
     if entry is None:
         raise SystemExit(f"{pid} is not in the frozen dataset")
@@ -71,6 +77,7 @@ def main(argv=None):
     for pid in pids:
         t0 = time.time()
         check_frozen(pid)
+        record = frozen_record(pid)
         p = load_patch(pid, cfg)
         s = build_scene(p)
         out = DATA_DIR / "processed" / pid
@@ -93,7 +100,7 @@ def main(argv=None):
         meta = {"patch": pid, "n_plantings": len(X), "n_slots": s.n_slots, "n_segments": s.n_segments,
                 "n_receptors": int(len(rc)), "hours": len(s.weather), "density_range": DENSITY, "seed": seed,
                 "device": a.device, "seconds": round(time.time() - t0, 1), "engine_cfg": cfg,
-                "frozen_at": frozen["frozen_at_utc"],
+                "frozen_at": record["frozen_at_utc"],
                 "mean_tree_effect_c": float((U[1:] - U[:1]).mean()),
                 "max_tree_cooling_c": float((U[1:] - U[:1]).min())}
         (out / "meta.json").write_text(json.dumps(meta, indent=2, default=str), encoding="utf-8")

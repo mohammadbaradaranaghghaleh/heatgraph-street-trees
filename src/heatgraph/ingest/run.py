@@ -104,7 +104,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="HeatGraph Block A: data ingestion")
     ap.add_argument("--execute", action="store_true", help="perform network I/O (default: dry-run)")
     ap.add_argument("--patch", action="append", help="patch id (repeatable); default: all")
-    ap.add_argument("--kind", choices=["patch", "transfer"], action="append",
+    ap.add_argument("--kind", choices=["patch", "transfer", "global"], action="append",
                     help="patch kinds to include (default: patch and transfer)")
     ap.add_argument("--layer", choices=LAYERS + OPTIONAL_LAYERS, action="append",
                     help="layers to fetch (default: buildings, canopy, network, weather)")

@@ -19,12 +19,14 @@ HOURLY = ["temperature_2m", "relative_humidity_2m", "wind_speed_10m", "shortwave
           "direct_normal_irradiance", "diffuse_radiation", "cloud_cover", "surface_pressure"]
 
 
-def _url(lat: float, lon: float, day: str) -> str:
+def _url(lat: float, lon: float, day: str, next_day: bool = False) -> str:
     # include the previous UTC day so the LOCAL day (UTC+1/+2 in NL/DE) is complete from 00:00
     from datetime import date, timedelta
 
     start = (date.fromisoformat(day) - timedelta(days=1)).isoformat()
-    q = {"latitude": f"{lat:.4f}", "longitude": f"{lon:.4f}", "start_date": start, "end_date": day,
+    # west of Greenwich the local afternoon falls on the next UTC day
+    end = (date.fromisoformat(day) + timedelta(days=1)).isoformat() if next_day else day
+    q = {"latitude": f"{lat:.4f}", "longitude": f"{lon:.4f}", "start_date": start, "end_date": end,
          "hourly": ",".join(HOURLY), "wind_speed_unit": "ms", "timezone": "UTC"}
     return f"{API}?{urllib.parse.urlencode(q)}"
 
@@ -37,8 +39,8 @@ def fetch(patch, ctx) -> list[Path]:
     out = ctx.patch_dir(patch)
     path = out / "weather_hourly.csv"
     rows = []
-    for day in ctx.heatwave_days:
-        req = urllib.request.Request(_url(patch.lat, patch.lon, day),
+    for day in patch.extra.get("days", ctx.heatwave_days):
+        req = urllib.request.Request(_url(patch.lat, patch.lon, day, "tz" in patch.extra),
                                      headers={"User-Agent": "HeatGraph-research/0.1"})
         with urllib.request.urlopen(req, timeout=60) as r:
             data = json.load(r)

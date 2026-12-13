@@ -29,7 +29,10 @@ def main():
     from heatgraph.config import load_patches
 
     _, patches = load_patches()
-    wanted = [p for p in patches if p.kind in ("patch", "transfer")]
+    # --global freezes the international patches into their own record; the paper's record stays untouched
+    glob = "--global" in sys.argv
+    wanted = [p for p in patches if p.kind in (("global",) if glob else ("patch", "transfer"))]
+    record = RAW / ("FROZEN_global.json" if glob else "FROZEN.json")
     out = {"frozen_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "patches_toml_sha256": sha(CFG), "patches": {}}
     for p in wanted:
@@ -41,13 +44,13 @@ def main():
                  for f in sorted(d.rglob("*")) if f.is_file() and f.name != "manifest.json"}
         out["patches"][p.id] = {"city": p.city, "kind": p.kind, "source": p.source, "lon": p.lon, "lat": p.lat,
                                 "lcz_intended": p.lcz_intended, "n_files": len(files), "files": files}
-    (RAW / "FROZEN.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    record.write_text(json.dumps(out, indent=2), encoding="utf-8")
     text = CFG.read_text(encoding="utf-8")
     for pid in out["patches"]:                       # only patches actually frozen, not evaluation areas
         text = re.sub(rf'(id = "{re.escape(pid)}"[^\[]*?status = )"candidate"', r'\1"frozen"', text, flags=re.S)
     CFG.write_text(text, encoding="utf-8")
     out["patches_toml_sha256_after"] = sha(CFG)
-    (RAW / "FROZEN.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    record.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(f"frozen {len(out['patches'])} patches, {sum(v['n_files'] for v in out['patches'].values())} files")
 
 

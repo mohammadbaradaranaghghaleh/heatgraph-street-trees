@@ -382,5 +382,19 @@
     "fetched_title": "Locating trees to mitigate outdoor radiant load of humans in urban areas using a metaheuristic hill-climbing algorithm – introducing TreePlanter v1.0",
     "status": "PASS",
     "checked": "Crossref API 2026-12-02 (authors Wallenberg, Lindberg, Rayner; GMD 15(3):1107-1128)"
+  },
+  {
+    "key": "huang2026",
+    "source": "extra",
+    "id": "10.3390/buildings16101874",
+    "fetched_title": "Pedestrian-Oriented Microclimate Optimization for Urban Plazas: Integrating Movement Patterns with Thermal Comfort Simulation",
+    "status": "PASS"
+  },
+  {
+    "key": "beck2018",
+    "source": "extra",
+    "id": "10.1038/sdata.2018.214",
+    "fetched_title": "Present and future Köppen-Geiger climate classification maps at 1-km resolution",
+    "status": "PASS"
   }
 ]

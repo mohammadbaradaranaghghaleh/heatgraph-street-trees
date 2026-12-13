@@ -1,4 +1,4 @@
-\begin{thebibliography}{61}
+\begin{thebibliography}{62}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\href}[2]{#2}
@@ -19,6 +19,18 @@
   Distribution-Free Uncertainty Quantification}}.
 \newblock \bibinfo{howpublished}{arXiv preprint arXiv:2107.07511}.
 \newblock \DOIprefix\doi{10.48550/arXiv.2107.07511}.
+%Type = Article
+\bibitem[{Beck et~al.(2018)Beck, Zimmermann, McVicar, Vergopolan, Berg and
+  Wood}]{beck2018}
+\bibinfo{author}{Beck, H.E.}, \bibinfo{author}{Zimmermann, N.E.},
+  \bibinfo{author}{McVicar, T.R.}, \bibinfo{author}{Vergopolan, N.},
+  \bibinfo{author}{Berg, A.}, \bibinfo{author}{Wood, E.F.},
+  \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{{Present and future Köppen-Geiger climate
+  classification maps at 1-km resolution}}.
+\newblock \bibinfo{journal}{Scientific Data} \bibinfo{volume}{5},
+  \bibinfo{pages}{180214}.
+\newblock \DOIprefix\doi{10.1038/sdata.2018.214}.
 %Type = Article
 \bibitem[{Benz and Burney(2021)}]{benz2021}
 \bibinfo{author}{Benz, S.A.}, \bibinfo{author}{Burney, J.A.},
@@ -215,6 +227,17 @@
 \newblock \bibinfo{journal}{Nature Communications} \bibinfo{volume}{12},
   \bibinfo{pages}{2721}.
 \newblock \DOIprefix\doi{10.1038/s41467-021-22799-5}.
+%Type = Article
+\bibitem[{Huang et~al.(2026)Huang, Zhong, Lin, Wang, He and Luo}]{huang2026}
+\bibinfo{author}{Huang, H.}, \bibinfo{author}{Zhong, Z.}, \bibinfo{author}{Lin,
+  Y.}, \bibinfo{author}{Wang, C.}, \bibinfo{author}{He, J.},
+  \bibinfo{author}{Luo, G.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Pedestrian-Oriented Microclimate Optimization for
+  Urban Plazas: Integrating Movement Patterns with Thermal Comfort
+  Simulation}}.
+\newblock \bibinfo{journal}{Buildings} \bibinfo{volume}{16},
+  \bibinfo{pages}{1874}.
+\newblock \DOIprefix\doi{10.3390/buildings16101874}.
 %Type = Article
 \bibitem[{Kamath et~al.(2026)Kamath, Sudharsan, Singh, Wallenberg, Lindberg and
   Niyogi}]{kamath2026}
@@ -545,14 +568,6 @@
 \newblock \bibinfo{journal}{Journal of the American Planning Association}
   \bibinfo{volume}{87}, \bibinfo{pages}{512--526}.
 \newblock \DOIprefix\doi{10.1080/01944363.2020.1864758}.
-%Type = Article
-\bibitem[{Shorrocks(1980)}]{shorrocks1980}
-\bibinfo{author}{Shorrocks, A.F.}, \bibinfo{year}{1980}.
-\newblock \bibinfo{title}{{The Class of Additively Decomposable Inequality
-  Measures}}.
-\newblock \bibinfo{journal}{Econometrica} \bibinfo{volume}{48},
-  \bibinfo{pages}{613}.
-\newblock \DOIprefix\doi{10.2307/1913126}.
 %Type = Article
 \bibitem[{Stewart and Oke(2012)}]{stewart2012}
 \bibinfo{author}{Stewart, I.D.}, \bibinfo{author}{Oke, T.R.},

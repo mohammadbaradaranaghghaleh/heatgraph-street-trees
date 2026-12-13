@@ -40,7 +40,7 @@ def load_patches(path: Path | None = None) -> tuple[dict, list[Patch]]:
     default_source = meta.get("source_default", "3dbag")
     known = {"id", "city", "lon", "lat", "bbox", "lcz_intended", "status", "source"}
     patches: list[Patch] = []
-    for kind in ("patch", "evaluation", "transfer"):
+    for kind in ("patch", "evaluation", "transfer", "global"):
         for p in raw.get(kind, []):
             patches.append(Patch(
                 id=p["id"],

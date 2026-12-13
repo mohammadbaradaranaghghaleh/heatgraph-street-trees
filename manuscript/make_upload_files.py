@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 src = (HERE / "main.tex").read_text(encoding="utf-8")
 a = re.search(r"\\begin\{abstract\}\s*(.*?)\s*\\end\{abstract\}", src, re.S).group(1)
-for x, y in [("--", "\u2013"), ("~\\degC", "\u00a0\u00b0C"), ("\\degC", "\u00b0C"), ("~", "\u00a0"),
+for x, y in [("S\\~ao", "S\u00e3o"), ("--", "\u2013"), ("~\\degC", "\u00a0\u00b0C"), ("\\degC", "\u00b0C"), ("~", "\u00a0"),
              ("\\%", "%"), ("$-$", "\u2212")]:
     a = a.replace(x, y)
 a = re.sub(r"\$(-)?([0-9.]+)\$", lambda m: ("\u2212" if m.group(1) else "") + m.group(2), a)

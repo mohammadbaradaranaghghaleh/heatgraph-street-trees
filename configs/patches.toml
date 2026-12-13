@@ -171,3 +171,137 @@ lat = 47.9950
 lcz_intended = "LCZ2 compact midrise"
 note = "Same city as the Briegel et al. U-Net Tmrt work, enabling a direct comparison."
 status = "frozen"
+
+# ---------------- International patches (Overture heights). Heat days: the three highest daily maximum
+# ---------------- air temperatures of the local summer months in 2019-2023 (Open-Meteo archive).
+[[global]]
+id = "gl_losangeles_downtown"
+city = "losangeles"
+source = "overture"
+lon = -118.25
+lat = 34.045
+lcz_intended = "central highrise"
+tz = "America/Los_Angeles"
+days = ["2020-08-15", "2020-08-18", "2022-08-31"]
+status = "frozen"
+
+[[global]]
+id = "gl_losangeles_koreatown"
+city = "losangeles"
+source = "overture"
+lon = -118.3
+lat = 34.062
+lcz_intended = "midrise mixed use"
+tz = "America/Los_Angeles"
+days = ["2020-08-15", "2020-08-18", "2022-08-31"]
+status = "frozen"
+
+[[global]]
+id = "gl_phoenix_downtown"
+city = "phoenix"
+source = "overture"
+lon = -112.074
+lat = 33.45
+lcz_intended = "central open midrise"
+tz = "America/Phoenix"
+days = ["2020-07-11", "2020-07-30", "2023-07-20"]
+status = "frozen"
+
+[[global]]
+id = "gl_phoenix_roosevelt"
+city = "phoenix"
+source = "overture"
+lon = -112.073
+lat = 33.46
+lcz_intended = "open lowrise-midrise"
+tz = "America/Phoenix"
+days = ["2020-07-11", "2020-07-30", "2023-07-20"]
+status = "frozen"
+
+[[global]]
+id = "gl_saopaulo_paulista"
+city = "saopaulo"
+source = "overture"
+lon = -46.655
+lat = -23.555
+lcz_intended = "compact highrise"
+tz = "America/Sao_Paulo"
+days = ["2019-02-02", "2023-12-15", "2023-12-29"]
+status = "frozen"
+
+[[global]]
+id = "gl_saopaulo_republica"
+city = "saopaulo"
+source = "overture"
+lon = -46.642
+lat = -23.544
+lcz_intended = "compact historic centre"
+tz = "America/Sao_Paulo"
+days = ["2019-02-02", "2023-12-15", "2023-12-29"]
+status = "frozen"
+
+[[global]]
+id = "gl_newyork_eastvillage"
+city = "newyork"
+source = "overture"
+lon = -73.985
+lat = 40.728
+lcz_intended = "compact midrise"
+tz = "America/New_York"
+days = ["2020-07-20", "2022-07-24", "2022-08-09"]
+status = "frozen"
+
+[[global]]
+id = "gl_newyork_midtown"
+city = "newyork"
+source = "overture"
+lon = -73.98
+lat = 40.755
+lcz_intended = "compact highrise"
+tz = "America/New_York"
+days = ["2020-07-20", "2022-07-24", "2022-08-09"]
+status = "frozen"
+
+[[global]]
+id = "gl_vienna_josefstadt"
+city = "vienna"
+source = "overture"
+lon = 16.355
+lat = 48.2
+lcz_intended = "compact midrise"
+tz = "Europe/Vienna"
+days = ["2019-07-01", "2021-07-08", "2022-08-05"]
+status = "frozen"
+
+[[global]]
+id = "gl_vienna_leopoldstadt"
+city = "vienna"
+source = "overture"
+lon = 16.385
+lat = 48.218
+lcz_intended = "compact midrise"
+tz = "Europe/Vienna"
+days = ["2019-07-01", "2021-07-08", "2022-08-05"]
+status = "frozen"
+
+[[global]]
+id = "gl_sydney_cbd"
+city = "sydney"
+source = "overture"
+lon = 151.207
+lat = -33.87
+lcz_intended = "central highrise"
+tz = "Australia/Sydney"
+days = ["2019-12-19", "2019-12-31", "2020-01-04"]
+status = "frozen"
+
+[[global]]
+id = "gl_sydney_pyrmont"
+city = "sydney"
+source = "overture"
+lon = 151.195
+lat = -33.87
+lcz_intended = "compact midrise waterfront"
+tz = "Australia/Sydney"
+days = ["2019-12-19", "2019-12-31", "2020-01-04"]
+status = "frozen"

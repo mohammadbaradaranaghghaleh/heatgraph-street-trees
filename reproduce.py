@@ -98,6 +98,12 @@ def regenerate(out: Path):
     m.FIG.mkdir(parents=True, exist_ok=True)
     m.TAB.mkdir(parents=True, exist_ok=True)
     m.main()
+    # F8 and T9 (theory test, international patches)
+    t = load_module(ROOT / "scripts" / "20_theory_figures.py", "theory_figures")
+    t.ROOT = out
+    for d in ("manuscript/figures", "manuscript/tables"):
+        (out / d).mkdir(parents=True, exist_ok=True)
+    t.main()
 
 
 def compare_tables(out: Path) -> list[str]:

@@ -1,0 +1,49 @@
+%% Cover letter for the submission to Urban Forestry & Urban Greening.
+%% Compile: tectonic cover_letter.tex
+\documentclass[11pt]{letter}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.6em}
+
+\signature{Mohammad Baradaran Aghghaleh\\(corresponding author, on behalf of all authors)\\Department of Urban Planning, Science and Research Branch, Islamic Azad University, Tehran, Iran}
+\address{Mohammad Baradaran Aghghaleh\\Department of Urban Planning\\Science and Research Branch, Islamic Azad University\\Tehran, Iran\\\href{mailto:mohammadbaradaranaghghaleh@gmail.com}{mohammadbaradaranaghghaleh@gmail.com}}
+\date{12 December 2026}
+
+\begin{document}
+\begin{letter}{The Editors\\\emph{Urban Forestry \& Urban Greening}}
+
+\opening{Dear Editors,}
+
+We submit the manuscript \emph{``Planting street trees where people walk: exposure-weighted allocation cools pedestrians with fewer trees''} for consideration as a Research Paper in \emph{Urban Forestry \& Urban Greening}. Detailed method descriptions are provided as Supplementary Material.
+
+Municipal tree programmes can plant only a fraction of the possible street positions each year, and studies that optimise tree placement usually minimise heat averaged over the street space. The manuscript asks a practical urban forestry question: does it matter whether trees are placed for the street space or for the people who walk it, and how many trees does the better choice save?
+
+The main findings are the following.
+\begin{itemize}
+  \item Planting for space and planting for people put trees in different places. In four neighbourhoods of Rotterdam and Freiburg that our models had not seen, layouts optimised for mean heat over space overlapped little with pedestrian-weighted layouts and delivered only 43--89\% of their pedestrian benefit, while the pedestrian-weighted layouts kept 70--96\% of the spatial cooling. Every layout was re-simulated with a calibrated physics engine.
+  \item The difference can be counted in trees. For the same pedestrian benefit, pedestrian-weighted allocation needed 28--56\% fewer trees than a common rule of thumb that plants the sunniest, busiest streets, and 59--83\% fewer than random planting.
+  \item The method a municipality needs is simple and transparent. A greedy ranking of candidate positions by a shading calculation and a pedestrian-flow estimate matched the best cooling of any tested search, including a multi-objective search that adds cooling--equity trade-offs. The results held across crown transmissivity, wind, flow assumptions and heat-stress threshold, while crown size set the size of the benefit, which favours planting conditions that let crowns grow.
+  \item The cooling estimates were checked against SOLWEIG-GPU, a model developed independently of ours, which confirmed the cooling of optimised layouts.
+\end{itemize}
+
+We report qualifying results openly: multi-objective optimisation did not add cooling over greedy allocation, the equity gains come mainly from cooling the least exposed district less and vary between optimiser runs, the equity analysis rests on a population proxy, and all verification is model-based, so field measurement under newly planted trees is the natural next step.
+
+All input data are open, and the code is public at \url{https://github.com/mohammadbaradaranaghghaleh/heatgraph-street-trees}. A single command regenerates every figure and table from the released results and audits every number in the manuscript against them. The repository also contains an interactive dashboard that shows the layouts and their simulated cooling for each test neighbourhood, which we hope will make the method usable by tree officers and planners as well as researchers.
+
+The manuscript is original, has not been published previously and is not under consideration for publication elsewhere. All authors have approved the submission and declare no competing interests. The use of generative AI tools is declared in the manuscript.
+
+Thank you for considering our work.
+
+\closing{Sincerely,}
+
+\end{letter}
+\end{document}

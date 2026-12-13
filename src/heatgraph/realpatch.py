@@ -104,11 +104,12 @@ def write_solweig_inputs(p: RealPatch, out_dir: Path, day_local: str, cdsm=None)
     _write_tif(out_dir / "Building_DSM.tif", dem + g.dsm, p.spec, p.crs)
     _write_tif(out_dir / "DEM.tif", dem, p.spec, p.crs)
     _write_tif(out_dir / "Trees.tif", g.cdsm if cdsm is None else np.asarray(cdsm, np.float32), p.spec, p.crs)
-    rows = local_day_rows(p.weather, day_local)
-    (out_dir / "metfile.txt").write_text(umep_metfile(rows), encoding="utf-8")
+    tz = p.patch.extra.get("tz", "Europe/Amsterdam")
+    rows = local_day_rows(p.weather, day_local, tz)
+    (out_dir / "metfile.txt").write_text(umep_metfile(rows, tz), encoding="utf-8")
     info = {"patch": p.patch.id, "day_local": day_local, "crs": p.crs, "shape": list(g.dsm.shape),
             "bounds": list(p.spec.bounds), "hours_local": [t.strftime("%H:%M") for t in
-                                                         rows.index.tz_convert("Europe/Amsterdam")]}
+                                                         rows.index.tz_convert(tz)]}
     (out_dir / "inputs.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
     return info
 

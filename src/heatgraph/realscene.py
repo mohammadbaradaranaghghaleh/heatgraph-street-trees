@@ -168,8 +168,9 @@ def build_scene(p, day_hours: dict | None = None, seed: int = 0, max_slots: int 
 
     # ---- forcing: chosen local hours of the heatwave days
     meta, _ = load_patches()
-    day_hours = day_hours or {dd: list(LOCAL_HOURS) for dd in meta.get("heatwave_days", [])}
-    loc = p.weather.index.tz_convert("Europe/Berlin" if p.patch.source == "overture" else "Europe/Amsterdam")
+    day_hours = day_hours or {dd: list(LOCAL_HOURS) for dd in p.patch.extra.get("days", meta.get("heatwave_days", []))}
+    loc = p.weather.index.tz_convert(p.patch.extra.get(
+        "tz", "Europe/Berlin" if p.patch.source == "overture" else "Europe/Amsterdam"))
     keep = np.zeros(len(loc), bool)
     for dd, hrs in day_hours.items():
         keep |= (loc.strftime("%Y-%m-%d") == dd) & np.isin(loc.hour, list(hrs))

@@ -21,7 +21,7 @@
 \usepackage{xcolor}
 \usepackage[a4paper,margin=2.5cm]{geometry}
 
-\hypersetup{pdftitle={Planting street trees where people walk: exposure-weighted allocation cools pedestrians with fewer trees},
+\hypersetup{pdftitle={When should street trees follow pedestrians? A closed-form screening rule for heat-exposure planting, tested in 30 neighbourhoods},
             pdfauthor={}}
 \setlength{\emergencystretch}{1.5em}
 \renewcommand{\topfraction}{0.9}
@@ -35,7 +35,7 @@
 \newcommand{\degC}{\ensuremath{^\circ}C}
 \newcommand{\tmrt}{\ensuremath{T_\mathrm{mrt}}}
 
-\journal{Urban Forestry \& Urban Greening}
+\journal{Urban Climate}
 
 % elsarticle's first-page footer leaves a stray space after its \textwidth box (2.6 pt overfull); same footer without it
 \makeatletter
@@ -48,15 +48,15 @@
 
 \begin{frontmatter}
 
-\title{Planting street trees where people walk: exposure-weighted allocation cools pedestrians with fewer trees}
+\title{When should street trees follow pedestrians? A closed-form screening rule for heat-exposure planting, tested in 30 neighbourhoods}
 
 
 \begin{abstract}
-Cities can plant only a limited number of street trees, yet most placement studies minimise heat averaged over space rather than where people walk. We tested whether weighting tree cooling by pedestrian flow changes where trees should go, and how many trees it saves, in four neighbourhoods of Rotterdam and Freiburg unseen by our models. A calibrated radiation and Universal Thermal Climate Index (UTCI) engine, accepted against SOLWEIG-GPU, re-simulated every layout, and a graph neural network (GNN) with crown-shadow features predicted tree-induced UTCI change in an unseen city with an error of 0.063~\degC. Layouts optimised for mean heat over space overlapped little with pedestrian-weighted layouts (Jaccard index 0.14--0.61) and delivered only 43--89\% of their pedestrian benefit, whereas pedestrian-weighted layouts kept 70--96\% of the spatial cooling. For equal pedestrian benefit, pedestrian-weighted allocation needed 59--83\% fewer trees than random planting and 28--56\% fewer than a practitioner rule that plants the sunniest, busiest streets. Transparent greedy allocation on crown-shadow features matched the best cooling of any tested search, including a multi-objective search that added cooling--equity trade-offs. In a cross-model check, SOLWEIG-GPU confirmed the cooling of optimised layouts, with segment-hour correlations of 0.91--0.94; our engine and GNN underestimated it by 10--20\% and 11--21\% in total. The ranking of methods held across crown transmissivity, wind, flow decay and heat-stress threshold, while crown size set the size of the benefit. Planting where people walk, ranked by a simple shading calculation, can deliver the same pedestrian cooling with substantially fewer trees.
+Street trees are often placed to reduce heat averaged over street space, although pedestrians use some streets far more than others. We ask how much pedestrian cooling this loses and what determines the loss. We derive a closed-form expression for the share of pedestrian benefit that space-based placement retains, as a function of the dispersion of shade potential, the dispersion of pedestrian flow, their correlation and the planting budget. We test it against optimised, physically re-simulated layouts in 30 neighbourhoods: 18 in the Netherlands and Germany and 12 in Los Angeles, Phoenix, S\~ao Paulo, New York, Vienna and Sydney that played no part in its derivation. The retained share ranged from 21\% to 102\%. The expression predicted it with a correlation of 0.92 and a mean absolute error of 5.4 percentage points (4.5 points in the international neighbourhoods). The concentration of pedestrian flow was the dominant factor (correlation $-0.90$), and a street-network indicator of it screened neighbourhoods roughly without any radiation model. In 16 neighbourhoods unseen by the models, pedestrian-weighted greedy allocation needed 50--83\% fewer trees than random planting and 14--56\% fewer than a rule that plants the sunniest, busiest streets. Planting for people therefore matters most where movement is concentrated and budgets are small, and this can be judged for a new neighbourhood before any optimisation.
 \end{abstract}
 
 \begin{keyword}
-Street trees \sep Tree planting strategy \sep Pedestrian heat exposure \sep Urban heat \sep Outdoor thermal comfort \sep Graph neural networks
+Street trees \sep Outdoor thermal comfort \sep Pedestrian heat exposure \sep Tree planting strategy \sep Urban heat \sep Transferability
 \end{keyword}
 
 \end{frontmatter}
@@ -64,40 +64,54 @@ Street trees \sep Tree planting strategy \sep Pedestrian heat exposure \sep Urba
 %% ==========================================================================================
 \section{Introduction}\label{sec:intro}
 
-Daytime outdoor heat stress in streets is governed less by air temperature than by radiation~\citep{thorsson2007,lindberg2008}. In sunlit canyons the mean radiant temperature (\tmrt) can exceed air temperature by tens of kelvin, and shade is the most direct way to lower it~\citep{middel2021}. Evidence that urban greening and tree canopy reduce surface and pedestrian heat is consistent across climates and methods~\citep{bowler2010,rahman2020,schwaab2021,lee2016}. The planning question is therefore rarely \emph{whether} to plant, but \emph{where} a constrained number of trees should go. The answer depends strongly on context: a tree on an unshaded street gives roughly 1.5--2 times the pedestrian radiative cooling of the same tree on an already shaded street~\citep{lachapelle2023}, and tree location and arrangement change comfort beyond what canopy fraction captures~\citep{zhao2018,ziter2019}.
+Daytime outdoor heat stress in streets is governed less by air temperature than by radiation~\citep{thorsson2007,lindberg2008}. In sunlit canyons the mean radiant temperature (\tmrt) can exceed air temperature by tens of kelvin, and shade is the most direct way to lower it~\citep{middel2021}. Evidence that urban greening and tree canopy reduce surface and pedestrian heat is consistent across climates and methods~\citep{bowler2010,rahman2020,schwaab2021,lee2016}. The planning question is therefore rarely \emph{whether} to plant, but \emph{where} a constrained number of trees should go. The answer depends on context: a tree on an unshaded street gives roughly 1.5--2 times the pedestrian radiative cooling of the same tree on an already shaded street~\citep{lachapelle2023}, and tree location and arrangement change comfort beyond what canopy fraction captures~\citep{zhao2018,ziter2019}.
 
-Answering the \emph{where} question requires evaluating many candidate layouts. Physically based models such as SOLWEIG (SOlar and LongWave Environmental Irradiance Geometry model)~\citep{lindberg2008,lindberg2011,lindberg2018} resolve radiation at metre resolution, but even their GPU implementation~\citep{kamath2026} is too slow for the thousands of layouts that a search over hundreds of planting slots requires. Neural surrogates have therefore been trained to emulate SOLWEIG~\citep{briegel2023,briegel2024} and to optimise tree placements~\citep{schrodi2023}, and graph neural networks (GNNs) now predict street-level temperature and microclimate~\citep{yu2024,xin2025}.
+Studies that optimise tree positions have mostly minimised radiant load or comfort indices over space~\citep{schrodi2023,wallenberg2022}, although pedestrians walk along a network whose segments carry very different flows~\citep{sevtsuk2021,kuras2017}. Weighting planting by movement can help, as a recent plaza-scale simulation shows~\citep{huang2026}. What is missing is a way to know \emph{when} it helps. A case study reports the gain in one place; it does not say whether a different city, with a different street network and building form, should expect a large gain or almost none. Pedestrian data cost effort to collect or model, and without such a rule a municipality cannot judge whether that effort is justified.
 
-Three limitations recur across this work. First, the objective is usually heat averaged over space, although pedestrians walk along a network whose segments carry very different flows~\citep{sevtsuk2021,kuras2017}, and it is not known how much this choice changes where trees go. Heat-aware routing models this exposure but takes urban form as fixed~\citep{kolaxidis2025,vu2025}, and the literature on unequal canopy and heat~\citep{schwarz2015,hsu2021,mcdonald2021,locke2021,benz2021} rarely enters the allocation algorithm. Second, model-based allocations are seldom compared with the simple rules that planners already use, such as planting the sunniest or busiest streets, or expressed in the unit a municipality budgets in, the number of trees, so it is unclear whether a model is worth its cost. Third, surrogates are validated on held-out \emph{observed} scenes, whereas an optimiser evaluates thousands of \emph{edited} scenes, and errors on those edits determine decision quality.
-
-This paper asks whether planting for the people who walk a street, rather than for the street space, changes where a fixed number of trees should go, and how many trees it saves. Its contributions are:
+This paper asks how much pedestrian cooling is lost when trees are placed for street space instead of for the people who walk it, and what determines that loss. We make four contributions:
 \begin{enumerate}
-  \item A direct test of what planting for people instead of for space changes: the same optimiser run with a pedestrian-weighted objective and with two space-based objectives of the kind used in earlier studies, with every layout re-simulated by a physics engine in four neighbourhoods unseen by the models.
-  \item The number of trees that pedestrian-weighted allocation saves for equal benefit, compared with random planting and with a practitioner rule that plants the sunniest, busiest streets.
-  \item Evidence that a transparent method suffices: greedy allocation on crown-shadow features of each candidate tree matches the best cooling of any tested search, including a multi-objective search that adds cooling--equity trade-offs.
-  \item A calibrated 2.5D radiation and Universal Thermal Climate Index (UTCI) engine and a GNN surrogate tested on the change that planting causes in unseen cities, with cross-model verification of optimised layouts by SOLWEIG-GPU.
+  \item A closed-form expression for the share of the pedestrian benefit that space-based placement retains, as a function of three measurable properties of a neighbourhood (the dispersion of shade potential, the dispersion of pedestrian flow and their correlation) and of the planting budget. It needs a single-tree shading calculation and a flow estimate, but no optimisation.
+  \item A test of the expression against optimised and physically re-simulated layouts in 30 neighbourhoods: 18 in the Netherlands and Germany, and 12 in six cities in the Americas, Europe and Australia that played no part in its derivation or in model development.
+  \item The number of trees that exposure weighting saves against random planting and against a practitioner rule, in 16 neighbourhoods unseen by the models.
+  \item A check of how far a physics engine and a surrogate model developed in the Netherlands hold in other climates, against SOLWEIG-GPU.
 \end{enumerate}
-We also report qualifying results: multi-objective optimisation did not outperform greedy allocation on cooling and fell short of it without greedy seeding, a linear model on the same features came close to the GNN, and the equity results rest on a population proxy.
 
 %% ==========================================================================================
 \section{Related work}\label{sec:related}
 
-\paragraph{Pedestrian thermal comfort modelling}
-Street-level \tmrt{} is commonly computed with the six-directional flux scheme of \citet{thorsson2007}, which SOLWEIG implements with building and vegetation shadowing on raster height models~\citep{lindberg2008,lindberg2011,lindberg2018}, and field studies show that shade type and quality strongly modulate comfort~\citep{middel2016,middel2021}. A GPU implementation of SOLWEIG~\citep{kamath2026} provides an independent, scriptable reference for lighter engines, which is how we use it.
-
-\paragraph{Neural surrogates of urban microclimate}
-A U-Net trained on SOLWEIG output reproduced \tmrt{} in Freiburg with a mean absolute error (MAE) of 2.4~K at about 22 times the speed of the physical model~\citep{briegel2023,briegel2024}. GNNs, built on message passing~\citep{gilmer2017,hamilton2017,brody2022} and graph-based simulators~\citep{pfaff2021}, estimate street-level air temperature~\citep{yu2024} and encode shading and convection~\citep{xin2025}. Their accuracy is reported on held-out observed scenes, not on the \emph{change} caused by an intervention, which is what an optimiser exploits.
+\paragraph{Modelling and emulating street-level radiation}
+Street-level \tmrt{} is commonly computed with the six-directional flux scheme of \citet{thorsson2007}, which SOLWEIG implements with building and vegetation shadowing on raster height models~\citep{lindberg2008,lindberg2011,lindberg2018}; field studies show that shade type and quality strongly modulate comfort~\citep{middel2016,middel2021}. A GPU implementation~\citep{kamath2026} provides an independent reference for lighter engines, which is how we use it. Because physical models are slow for large searches, neural surrogates have been trained to emulate them~\citep{briegel2023,briegel2024}, and graph neural networks (GNNs), built on message passing~\citep{gilmer2017,hamilton2017,brody2022} and graph-based simulators~\citep{pfaff2021}, estimate street-level temperature and microclimate~\citep{yu2024,xin2025}.
 
 \paragraph{Optimising tree placement}
-Surrogate-assisted search has placed trees for minimal \tmrt{}~\citep{schrodi2023}, the UMEP tool TreePlanter places them with SOLWEIG output and hill-climbing~\citep{wallenberg2022}, and cool and green roofs have been allocated by Pareto optimisation~\citep{kim2025}. These studies minimise radiant load over space, although the pedestrian benefit of a tree depends strongly on existing shade~\citep{lachapelle2023}, and none compares the layouts that space-based objectives produce with layouts optimised for the people who use the streets. Greedy algorithms are provably near-optimal for monotone submodular coverage objectives~\citep{nemhauser1978} and are therefore a demanding baseline whenever shading is close to additive.
+Surrogate-assisted search has placed trees for minimal \tmrt{}~\citep{schrodi2023}, the UMEP tool TreePlanter places them with SOLWEIG output and hill-climbing~\citep{wallenberg2022}, and cool and green roofs have been allocated by Pareto optimisation~\citep{kim2025}. In a hot-humid plaza, greening placed on simulated movement hotspots cooled the places people use more than uniform greening of the same coverage~\citep{huang2026}. Greedy algorithms are provably near-optimal for monotone submodular coverage objectives~\citep{nemhauser1978} and are therefore a demanding baseline whenever shading is close to additive. To our knowledge, these studies do not state under which urban conditions the choice of objective matters.
 
-\paragraph{Pedestrian exposure and heat equity}
-Personal heat exposure can differ substantially from area-averaged estimates~\citep{kuras2017}. Pedestrian flows can be estimated from network structure and destination attractiveness~\citep{sevtsuk2021} on open street networks~\citep{boeing2017}, and shade-aware routing reduced solar exposure by about 12--26\% in most tested cases~\citep{kolaxidis2025}. Canopy follows income~\citep{schwarz2015}: in urbanised areas of the United States, low-income blocks have about 15\% less tree cover and are about 1.5~\degC{} hotter than high-income blocks~\citep{mcdonald2021}, heat exposure is higher for lower-income residents and people of colour~\citep{hsu2021,chakraborty2019,benz2021}, and canopy tracks historical redlining~\citep{locke2021}. Equity is analysed after the fact~\citep{sanchez2019} but rarely enters the optimiser.
+\paragraph{Pedestrian exposure and equity}
+Personal heat exposure can differ substantially from area-averaged estimates~\citep{kuras2017}. Pedestrian flows can be estimated from network structure and destination attractiveness~\citep{sevtsuk2021} on open street networks~\citep{boeing2017}, and shade-aware routing reduced solar exposure by about 12--26\% in most tested cases~\citep{kolaxidis2025,vu2025}. Heat and canopy are also unequally distributed~\citep{schwarz2015,mcdonald2021,hsu2021,chakraborty2019,benz2021,locke2021}, and equity is more often analysed after the fact~\citep{sanchez2019} than built into the optimiser.
+
+%% ==========================================================================================
+\section{When does exposure weighting matter?}\label{sec:theory}
+
+\subsection{Set-up}
+Consider $K$ candidate planting positions. For each position $k$, one tree alone reduces the heat dose summed over street space with every segment equally used by $s_k \ge 0$, and the heat dose weighted by pedestrian flow by $v_k \ge 0$ (the doses are defined in Section~\ref{sec:objectives}). Because shading is close to additive (Section~\ref{sec:res-bench}), the value of a set of trees is approximately the sum of their single-tree values. A planner with a budget of $b = qK$ trees who ignores pedestrians takes the $b$ positions with the largest $s_k$; one who plants for pedestrians takes those with the largest $v_k$. We call the ratio of the pedestrian benefit of the first choice to that of the second the \emph{retained share} $R(q)$. A value near one means that pedestrian data change little; a low value means that they matter.
+
+\subsection{Closed form}
+Suppose that $(s_k, v_k)$ is approximately bivariate lognormal over positions, with $\sigma_s^2 = \operatorname{Var}(\ln s)$, $\sigma_v^2 = \operatorname{Var}(\ln v)$ and $c = \operatorname{Cov}(\ln s, \ln v)$. Let $z = \Phi^{-1}(1-q)$, where $\Phi$ is the standard normal distribution function. Selecting by $s$ keeps the positions with $\ln s > \mathrm{E}[\ln s] + z\,\sigma_s$. Weighting the joint density by $v$ shifts the mean of $\ln s$ by $c$, so the expected pedestrian value collected per candidate position is $\mathrm{E}[v]\,\Phi(c/\sigma_s - z)$. Selecting by $v$ itself collects $\mathrm{E}[v]\,\Phi(\sigma_v - z)$. Therefore
+\begin{equation}\label{eq:share}
+  R(q) = \frac{\Phi\!\left(c/\sigma_s - z\right)}{\Phi\!\left(\sigma_v - z\right)} .
+\end{equation}
+Writing $v_k = f_k s_k$, where $f_k$ is the flow that the shade at position $k$ serves, gives $c/\sigma_s = \sigma_s + \rho\,\sigma_f$ and $\sigma_v^2 = \sigma_s^2 + \sigma_f^2 + 2\rho\,\sigma_s\sigma_f$, where $\sigma_f$ is the standard deviation of $\ln f$ and $\rho$ its correlation with $\ln s$.
+
+\subsection{What the expression says}
+Equation~(\ref{eq:share}) gives statements that can be tested. (i) If flow is the same everywhere ($\sigma_f = 0$), then $R = 1$: pedestrian data are worthless however varied the shade potential is. (ii) Over the correlations found here, from $-0.46$ to $0.31$, the retained share falls as flow becomes more concentrated on few streets. (iii) It rises with $\rho$: where the streets that gain most from shade are also the busy ones, space-based planting serves pedestrians by accident. (iv) It rises with the budget, so pedestrian data matter most to programmes that can plant few trees. Climate does not enter directly; it acts only through $\sigma_s$ and $\rho$, the pattern of where shade is effective.
+
+To allow positions with no effect, we estimate the parameters by matching moments, $\sigma_s^2 = \ln(1 + \mathrm{CV}_s^2)$, $\sigma_v^2 = \ln(1 + \mathrm{CV}_v^2)$ and $c = \ln\!\big(\mathrm{E}[sv] / (\mathrm{E}[s]\,\mathrm{E}[v])\big)$, where CV is the coefficient of variation over positions.
 
 %% ==========================================================================================
 \section{Data and methods}\label{sec:methods}
 
 \subsection{Study design and data}\label{sec:data}
+
+The study has two sets of neighbourhoods. The \emph{development set} is used to build, calibrate and test the models and to derive the prediction of Section~\ref{sec:theory}; the \emph{international set} is used only to test them. The expression of Section~\ref{sec:theory} and every model parameter were fixed before the international data were downloaded.
 
 We analysed 18 patches (Table~\ref{tab:T1_patches}), seventeen in nine Dutch cities and one in Freiburg, Germany, stratified by intended Local Climate Zone (LCZ)~\citep{stewart2012,demuzere2022}. Each patch is a 900~m $\times$ 900~m window at 1~m resolution, with a 500~m analysed core and a 200~m buffer that supplies shadows and horizons from outside the core.
 
@@ -106,6 +120,8 @@ Three patches that did not match their intended typology (Rotterdam Kop van Zuid
 Dutch building footprints and heights come from 3DBAG~\citep{peters2022}, using the 70th-percentile roof height above ground. For Freiburg we used Overture Maps building heights~\citep{overture2026}; because 65.8\% of them were missing, they were imputed from the median of known buildings within 50~m. Freiburg therefore tests transfer across a country border and to a different input regime. Its engine labels use the same imputed heights that the surrogate sees, so the test measures robustness to an input shift, not the error of wrong heights relative to the true city. Canopy height comes from the global 1~m map of \citet{tolan2024}, which reports a mean absolute error of 2.8~m against aerial lidar; canopy below 2~m was treated as absent.
 
 The walkable network, destinations and water polygons come from Overture Maps, which derives from OpenStreetMap~\citep{overture2026,osm2026}, and hourly forcing (air temperature, humidity, 10~m wind, global, direct and diffuse radiation, pressure) from the ERA5-based Open-Meteo archive~\citep{hersbach2020,openmeteo2026} for three heatwave days: 25 July 2019, 8 August 2020 and 19 July 2022.
+
+\paragraph{International set} Twelve further neighbourhoods were taken from six cities in several K\"oppen climate types outside the development region~\citep{beck2018}, two in each of Los Angeles, Phoenix, S\~ao Paulo, New York, Vienna and Sydney (Table~\ref{tab:T9_international}). Cities were chosen for climate contrast among those whose open building data carry heights or floor counts for most buildings, a condition that excluded many cities of Africa and Asia. One candidate window with missing heights for 65\% of buildings was replaced before any simulation. All inputs come from the global sources listed above. Each city was simulated on its own three heat days, the local summer days with the highest daily maximum air temperature between December 2018 and December 2023 in the weather archive.
 
 \subsection{Radiation and thermal comfort engine}\label{sec:engine}
 
@@ -146,37 +162,21 @@ Here $\mathbf{a}_{ke}$ are the edge features, SAGE is neighbourhood aggregation 
 
 The split was fixed before training. Training used 11 Dutch patches. Model selection and early stopping used three whole patches from the training cities (Amsterdam Bos en Lommer, Eindhoven Strijp-S and Amersfoort Vathorst), which we call leave-patch-out validation. Evaluation used the three Rotterdam patches, an unseen city, and Freiburg, an unseen city in another country with a different input regime; neither informed any modelling choice. Besides the UTCI error, we report the error and correlation of the predicted \emph{change} against the engine, and its skill relative to a no-change reference that predicts that trees change nothing.
 
-\subsection{Uncertainty quantification}\label{sec:conformal}
-
-Prediction intervals use split conformal prediction~\citep{lei2018,angelopoulos2021}, calibrated separately for each hour on the validation patches with $\alpha = 0.1$ (Supplementary Material S2). The optimiser minimises the upper bound $\hat U + q_t$. Because the half-width $q_t$ is the same for every segment and layout at a given hour $t$, it acts as an hourly threshold-calibration margin, lowering the heat-stress threshold from 26~\degC{} to $26 - q_t$, rather than as a layout-specific robustness term; we report its empirical coverage on the test patches (Section~\ref{sec:res-surrogate}).
-
-\subsection{Exposure, equity and optimisation objectives}\label{sec:objectives}
+\subsection{Pedestrian exposure}\label{sec:objectives}
 
 Pedestrian flows $f_e$ on each segment of the full 900~m network follow a gravity model in the spirit of \citet{sevtsuk2021}: every node generates the same number of trips, which are distributed to destinations (Overture places snapped to the nearest node) in proportion to their count times $\exp(-\beta d)$, with $\beta = 0.002$~m$^{-1}$ within an 800~m radius, and assigned to shortest paths. The person-weighted heat dose of a planting $x$ is
 \begin{equation}\label{eq:dose}
   D(x) = \sum_{t}\sum_{e} f_e\,\frac{L_e}{v}\,\max\big(\hat U_{e,t}(x) + q_t - 26\,^\circ\mathrm{C},\,0\big),
 \end{equation}
-with segment length $L_e$ and walking speed $v = 1.3$~m~s$^{-1}$. The threshold of 26~\degC{} is the lower bound of the UTCI \emph{moderate heat stress} category~\citep{brode2012}.
+where $U$ is segment UTCI and $q_t$ an hourly prediction margin, used only while a layout is being optimised (Supplementary Material S4) and set to zero when layouts are evaluated, with segment length $L_e$ and walking speed $v = 1.3$~m~s$^{-1}$. The threshold of 26~\degC{} is the lower bound of the UTCI \emph{moderate heat stress} category~\citep{brode2012}.
 
-For equity, the 500~m core is divided into four districts, the quadrants obtained by splitting it at its centre along the grid axes; each segment belongs to the quadrant that contains the centroid of its receptors. The districts are therefore geometric units of equal area, not administrative neighbourhoods. Per-capita dose $x_g$, the dose on a district's segments divided by its population, is compared with the population-weighted Theil index $T = \frac{1}{W}\sum_g w_g \frac{x_g}{\mu}\ln\frac{x_g}{\mu}$ \citep{shorrocks1980}. No census data were ingested, so district population $w_g$ is approximated by building floor area (footprint area times the storeys implied by the building height, which is largely imputed in Freiburg), and vulnerability weights are set to one (Section~\ref{sec:limitations}).
+\subsection{Allocation and baselines}\label{sec:optim}
 
-\subsection{Optimisation and baselines}\label{sec:optim}
+Layouts were built by greedy allocation on the linear surrogate, which adds at each step the position that most reduces the upper bound of the dose given by split-conformal prediction~\citep{lei2018,angelopoulos2021} (Supplementary Material S2 and S4). It was compared with a multi-objective search, NSGA-III~\citep{deb2014,blank2020}, on the GNN and on the linear surrogate, with and without greedy seeding (Supplementary Material S4), with ten random layouts per budget, and with a practitioner rule that uses no surrogate and no optimiser: each segment receives the score $f_e\,\bar{\sigma}_e\,(1-c_e)$, where $f_e$ is its flow, $\bar{\sigma}_e$ the building-only sunlit share and $c_e$ the existing canopy share, and trees are placed one at a time on the highest remaining score divided by one plus the number of trees already on that segment. Budgets were 5, 10, 20, 30 and 40\% of candidate positions. Every reported layout was re-simulated with the engine and evaluated at the nominal 26~\degC{} threshold, so all allocation outcomes are engine values, not surrogate predictions.
 
-NSGA-III~\citep{deb2014} minimised three objectives: dose, Theil index and number of trees, with budgets capped at 100 trees, or 40\% of slots. We used pymoo~\citep{blank2020} with two-point crossover, bit-flip mutation and 28 reference directions. The initial population contains the greedy path, that is, the best layout with 1, 2, \ldots{} trees, swap mutants of each greedy layout, the empty layout and random feasible layouts. Every evaluated layout is archived, and the returned front is the non-dominated feasible subset of the archive, so it weakly dominates the greedy seeds by construction.
+\subsection{Testing the prediction}\label{sec:space}
 
-We compared five methods on the three Rotterdam patches and Freiburg at budgets of 5, 10, 20, 30 and 40\% of slots: NSGA-III on the GNN, the primary method, with 100 individuals and 150 generations; NSGA-III on the linear surrogate, with 300 generations; greedy allocation on the linear surrogate, which adds at each step the slot that most reduces the dose bound; two practitioner heuristics that use no surrogate and no optimiser; and ten random layouts per budget. The heuristics mimic a planner who plants sunny streets that lack canopy: each segment receives the score $s_e = f_e\,\bar{\sigma}_e\,(1-c_e)$, where $\bar{\sigma}_e$ is the building-only sunlit share of its receptors over the 36 hours and $c_e$ the share under existing canopy of at least 2~m, and the \emph{sun-only} variant drops $f_e$. Each slot takes the score of its nearest segment, and trees are placed one at a time on the slot maximising $s_e/(1+n_e)$, where $n_e$ counts trees already on that segment, so that planting spreads along the priority streets.
-
-Because seeding with greedy layouts builds part of the match with greedy into NSGA-III, we also ran NSGA-III on the GNN without seeding, with the same settings and an initial population of the empty layout and random feasible layouts. We compared the two fronts by hypervolume in the engine-verified objective space, with dose normalised by the dose without new trees and the number of trees by the number of slots.
-
-For NSGA-III, the layout reported at a budget is the archive layout with the lowest surrogate dose within that budget. Every reported layout was re-simulated with the calibrated engine and evaluated at the nominal 26~\degC{} threshold without the conformal margin, so all outcomes in Section~\ref{sec:res-bench} are engine values, not surrogate predictions. We also report the per-district reduction of per-capita dose for greedy and for the equity-selected layout.
-
-\subsection{Planting for people versus planting for space}\label{sec:space}
-
-To test what exposure weighting changes, we re-ran greedy allocation on the linear surrogate with two space-based objectives that stand for earlier studies, which minimise heat over street space: the dose of Eq.~(\ref{eq:dose}) with every segment equally used ($f_e = 1$, \emph{space dose}), and the length-weighted mean UTCI over all segment-hours without a threshold (\emph{space mean}), the analogue of minimising mean \tmrt{}. Each objective's layouts at the five budgets were re-simulated with the engine and scored on the person-weighted dose, on the space-mean objective and by the overlap of their planted slots with the exposure layouts (Jaccard index). To express the benefit in trees, we interpolated greedy's engine-verified curve of dose reduction against number of trees to find how many trees greedy needs to match the mean random layout and the sun $\times$ flow rule at each budget.
-
-\subsection{Sensitivity and stability analyses}\label{sec:sensitivity}
-
-We tested how the allocation results depend on fixed modelling choices (Table~\ref{tab:T7_sensitivity}). For the physical parameters, crown transmissivity, the size of new crowns and the street wind factor, the greedy, heuristic and random layouts were re-simulated with the perturbed engine. For the objective parameters, the gravity decay $\beta$ and the heat-stress threshold, greedy was re-run under each setting, and we report the overlap of its layout with the reference greedy layout as the Jaccard index of planted slots. We also repeated the NSGA-III (GNN) run with five random seeds, re-simulating the layout picked at each budget and the equity-selected layout from a subsample of 100 front layouts.
+In each of the 30 neighbourhoods we computed $s_k$ and $v_k$ for every candidate position with the linear surrogate and evaluated Eq.~(\ref{eq:share}) at the five budgets. The observed counterpart was obtained without reference to the formula: greedy allocation was run separately on the space dose (Eq.~\ref{eq:dose} with $f_e = 1$) and on the pedestrian dose, both layouts were re-simulated with the engine, and both were scored on the pedestrian dose. We report the Pearson correlation and mean absolute error (MAE) between predicted and observed shares, against a reference that predicts for each neighbourhood the mean observed share of the other 29 at the same budget. To separate the error of the lognormal assumption from that of additivity, we also ranked the single-tree values directly. As a screen that needs no radiation modelling, we correlated the observed share, averaged over budgets, with the length-weighted coefficient of variation of segment flow. In the four test neighbourhoods of the development set we additionally used a space-mean objective, the length-weighted mean UTCI without a threshold, which is the analogue of minimising mean \tmrt{}.
 
 \subsection{Cross-model verification with SOLWEIG-GPU}\label{sec:verify}
 
@@ -185,7 +185,43 @@ On Rotterdam Centrum we took five layouts from the NSGA-III (GNN) front, chosen 
 %% ==========================================================================================
 \section{Results}\label{sec:results}
 
-\subsection{The engine passes the SOLWEIG-GPU acceptance gate}\label{sec:res-engine}
+\subsection{The prediction holds in 30 neighbourhoods}\label{sec:res-theory}
+
+The share of pedestrian benefit that space-based placement retained ranged from 21\% to 102\% across neighbourhoods and budgets, so no single figure describes the value of pedestrian data (values above 100\% arise because greedy allocation is not exactly optimal). Equation~(\ref{eq:share}) predicted this variation with a correlation of 0.92 and an MAE of 5.4 percentage points over 150 neighbourhood--budget cases, against 9.6 points for the reference that ignores the three properties (Fig.~\ref{fig:F8}a). In the development set the correlation was 0.92 and the MAE 6.0 points; in the twelve international neighbourhoods, which played no part in the derivation, they were 0.91 and 4.5 points. The agreement did not come from the budget alone: at each budget separately, the correlation across neighbourhoods was 0.85--0.94. The formula over-predicted the retained share by 3.9 points on average, so it errs towards understating the value of pedestrian data. Ranking the single-tree values directly, without the lognormal assumption, gave a correlation of 0.98 and an MAE of 2.3 points, which indicates that most of the remaining error comes from the distributional form and not from additivity. The error was largest at the smallest budget, 8.2 points at 5\% of positions against 3.5 points at 40\%, and in both cases below that of the reference (14.6 and 6.5 points).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{F8_theory.pdf}
+  \caption{Test of the closed-form prediction. (a) Engine-verified against predicted share of pedestrian benefit retained by space-optimised layouts, 30 neighbourhoods at five budgets; the dashed line is 1:1. (b) Observed share, averaged over budgets, against the dispersion of pedestrian flow $\sigma_f$. (c) Equation~(\ref{eq:share}) for three flow dispersions and two correlations, at the median dispersion of shade potential.}
+  \label{fig:F8}
+\end{figure}
+
+\subsection{Flow concentration decides how much pedestrian data matter}\label{sec:res-drivers}
+
+Of the three properties, the dispersion of flow was by far the most informative. Its correlation with the retained share averaged over budgets was $-0.90$ (Fig.~\ref{fig:F8}b), against $0.70$ for the correlation $\rho$ and $0.17$ for the dispersion of shade potential. The relation does not rest on the one neighbourhood with very concentrated flow (Utrecht Leidsche Rijn): without it the correlation was $-0.83$. The international neighbourhoods followed the same relation as the Dutch and German ones. A first screen is possible with the street network and destinations alone. The coefficient of variation of segment flow, computed without any radiation model, correlated with the retained share at $-0.70$ (Spearman $-0.61$), which is enough to sort neighbourhoods roughly but not to replace Eq.~(\ref{eq:share}).
+
+\subsection{Planting for space moves trees to other streets}\label{sec:res-space}
+
+In the four test neighbourhoods of the development set, layouts optimised for the length-weighted mean UTCI overlapped with the pedestrian-weighted layouts with a Jaccard index of only 0.14--0.61 and delivered 43--89\% of their reduction of the pedestrian dose, and 43--73\% at budgets of 5--10\% of slots (Table~\ref{tab:T8_objectives}). The space-dose objective, which keeps the heat-stress threshold, behaved alike, delivering 46--87\% of the pedestrian benefit. The cost in the other direction was small: the pedestrian-weighted layouts achieved 70--96\% of the space-mean objective's own reduction of mean UTCI.
+
+\subsection{Trees saved and the strength of simple methods}\label{sec:res-bench}
+
+For equal pedestrian benefit in these four neighbourhoods, pedestrian-weighted allocation needed 59--83\% fewer trees than random planting and 28--56\% fewer than the practitioner rule (Table~\ref{tab:T8_objectives}). In the twelve international neighbourhoods the savings were 50--82\% and 14--54\%. Greedy layouts reduced dose 1.8--6.0 times more than random layouts in the development test set and 1.6--5.7 times more internationally, with the largest advantage at small budgets. The practitioner rule achieved 46--85\% of greedy's reduction in the development test set and 54--90\% internationally (Table~\ref{tab:T4_benchmark}, Fig.~\ref{fig:F5}).
+
+\input{tables/T8_objectives.tex}
+
+The multi-objective search did not add cooling. Its layouts lay within $-0.05$ to $+0.02$ percentage points of greedy, and without greedy seeding it reached only 60--91\% of greedy's reduction. It did find layouts with a lower inequality of dose between districts, but the gains were modest and varied between optimiser runs (Supplementary Material S4). The closeness of the linear surrogate to the GNN and of greedy to the search both indicate that shading is nearly additive, which is the assumption behind Eq.~(\ref{eq:share}).
+
+\input{tables/T4_benchmark.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{F5_benchmark_unseen_cities.pdf}
+  \caption{Engine-verified reduction of person-weighted heat dose (UTCI above 26~\degC, weighted by pedestrian flow and time on segment) in the four test patches against the number of trees. Greedy allocation (open circles), NSGA-III on the linear surrogate (squares) and on the GNN (small filled circles) largely coincide. Dashed and dotted grey lines are the practitioner heuristics with and without flow weighting; random layouts show the mean (triangles) and range (band) of ten layouts per budget.}
+  \label{fig:F5}
+\end{figure}
+
+\subsection{The engine passes the SOLWEIG-GPU acceptance gate in the development region}\label{sec:res-engine}
 
 With default parameters the engine ran too cool, and three of the four held-out patch-days failed the bias criterion (Table~\ref{tab:T2_engine_vs_solweig}, Fig.~\ref{fig:F1}). Calibration on the fitting patch-day reduced its mean absolute error from 1.81 to 1.32~K and its bias from $-1.36$ to $-0.40$~K (fitted ground warming 15~K per kW~m$^{-2}$, wall warming 4~K per kW~m$^{-2}$, ground albedo 0.30). On the four held-out patch-days, the calibrated engine reached mean absolute errors of 1.30--1.62~K and biases of $-0.26$ to $-0.85$~K, passing the gate on all four. A residual structure remains: in building shade the engine is too cool by 0.39--2.19~K during daytime, most strongly in the high-rise Amsterdam Zuidas patch. The fitted albedo lies at the edge of its search range and should be read as an effective parameter that compensates for the engine's isotropic sky and single wall temperature.
 
@@ -198,88 +234,13 @@ With default parameters the engine ran too cool, and three of the four held-out 
 
 \input{tables/T2_engine_vs_solweig.tex}
 
-\subsection{Physics-informed edges carry generalisation to unseen cities}\label{sec:res-surrogate}
+\subsection{Transfer of the models to other climates}\label{sec:res-intl}
 
-Table~\ref{tab:T3_surrogates} and Fig.~\ref{fig:F2} show the ablation. Selected on held-out plantings of its own training patches, the sum-aggregation GNN with geometric edges appeared highly accurate, with a change error of 0.034~\degC, but reached 0.099~\degC{} in Rotterdam and 0.117~\degC{} in Freiburg. With leave-patch-out validation the same model scored 0.100~\degC{} in validation and 0.101~\degC{} in Rotterdam, so most of the apparent gap between seen and unseen patches was an artefact of the validation protocol.
+With the Dutch calibration unchanged, the engine's \tmrt{} MAE against SOLWEIG-GPU on one heat day in each of the six international cities was 1.14--2.57~K, within the 3~K criterion, but the engine was too cool, with biases from $-1.91$ to $-0.36$~K. The bias criterion of $\pm$1~K was therefore met in only 2 of 6 cities. To test whether this matters, we re-fitted the three tuned parameters on the Phoenix day alone, after which 4 of 6 cities passed, and repeated the test of Section~\ref{sec:space} in all twelve neighbourhoods. The observed shares changed by 0.43 points on average and at most 1.4 points, and the prediction fitted them as well as before (correlation 0.91, MAE 4.4 points). The retained share is a ratio of two layouts simulated with the same physics, so it is insensitive to this bias; absolute cooling values in hot cities are more uncertain.
 
-Adding the crown-shadow edge features reduced the change error to 0.063~\degC{} in Rotterdam, with a correlation of 0.906 and a UTCI error of 0.062~\degC. In Freiburg the change error was 0.075~\degC, with a correlation of 0.879 and a UTCI error of 0.074~\degC. These errors are 66\% and 61\% below the no-change reference, against 47\% and 39\% with geometric edges only. Validation and unseen-city errors agreed (0.064 versus 0.063~\degC), so no residual gap between seen and unseen patches remained (Fig.~\ref{fig:F3}). On their own, without any model, the summed crown-shadow features correlated at $-0.87$ (Rotterdam Centrum) and $-0.92$ (Amsterdam Bijlmer) with the engine's change in UTCI.
+The surrogates, trained only on Dutch neighbourhoods, kept skill in the other cities. The GNN's error on the tree-induced UTCI change was 0.028--0.106~\degC{}, 33--65\% below predicting no change, with correlations of 0.80--0.91. The linear model reached 0.036--0.111~\degC{} and 23--56\%. Table~\ref{tab:T9_international} gives the three properties and the outcomes for each neighbourhood.
 
-GATv2 attention was worse than predicting no change in both unseen cities, with errors of 0.291 and 0.277~\degC{} and correlations of 0.164 and 0.167, consistent with softmax averaging over planted slots discarding the number of crowns. The 90\% split-conformal half-width, averaged over hours, was $\pm$0.077~\degC{} for the GNN and $\pm$0.082~\degC{} for the linear model. It ranged from 0.04~\degC{} in the early morning to 0.30~\degC{} at the hours of strongest shading. On all counterfactual plantings of the test patches, the GNN's hourly margins covered 90\% of segment-hours when pooled and 86--92\% per patch. On the layouts that the optimiser returned, coverage was lower, at 79--89\% per patch and as low as 72\% at single hours, because the optimiser selects layouts that the surrogate rates favourably, which are not exchangeable with the calibration set. This is why every reported outcome was re-simulated with the engine.
-
-\input{tables/T3_surrogates.tex}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{F2_surrogate_ablation.pdf}
-  \caption{Surrogate ablation in unseen cities: mean absolute error, relative to the engine, of the tree-induced change in segment UTCI per segment-hour (lower is better). Models differ in aggregation (sum versus GATv2 attention), edge features (geometric only versus with crown-shadow features) and validation protocol (held-out plantings versus whole held-out patches); the linear model uses the crown-shadow features without a graph network. The dashed line is the error of predicting no change.}
-  \label{fig:F2}
-\end{figure}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.9\linewidth]{F3_parity_unseen_cities.pdf}
-  \caption{Tree-induced change in segment UTCI predicted by the GNN with crown-shadow edges against the calibrated engine, for every non-baseline planting and hour in (a) the three Rotterdam patches and (b) Freiburg. Colour gives segment-hours per hexagon (logarithmic); the dashed line is 1:1.}
-  \label{fig:F3}
-\end{figure}
-
-\subsection{Where the GNN adds value over a linear model}\label{sec:res-density}
-
-A per-hour linear model on the same physics features came close to the GNN (Table~\ref{tab:T3_surrogates}). Its change error was 0.067~\degC{} in Rotterdam (correlation 0.902) and 0.089~\degC{} in Freiburg (correlation 0.865). The GNN was therefore 7\% more accurate in Rotterdam and 16\% more accurate in Freiburg. Stratifying the unseen-city plantings by planting density locates the difference (Fig.~\ref{fig:F4}). Below 10\% of slots planted, the two models are indistinguishable ($-1$\%). Above that, the GNN's advantage grows to 7\%, 10\% and 11\% in the 10--20\%, 20--30\% and 30--40\% bins, where overlapping crowns break additivity.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.55\linewidth]{F4_error_by_density.pdf}
-  \caption{Mean absolute error of the tree-induced change in segment UTCI against the share of slots planted, pooled over the unseen-city patches, for the GNN with crown-shadow edges, the linear physics model and the no-change reference.}
-  \label{fig:F4}
-\end{figure}
-
-\subsection{Optimised allocation and the strength of greedy}\label{sec:res-bench}
-
-Optimised layouts consistently outperformed random ones in engine-verified heat-dose reduction (Table~\ref{tab:T4_benchmark}, Fig.~\ref{fig:F5}). Across the four test patches and five budgets, the ratio of optimised to random reduction ranged from 1.8 to 6.0. The ratio was largest at low budgets, where choosing the right streets matters most. At 40\% of slots, optimised layouts reduced dose by 4.75--7.25\%, against 2.37--3.75\% for random layouts. Put differently, a quarter to a half as many well-placed trees matched the dose reduction of the largest random planting (Table~\ref{tab:T4_benchmark}).
-
-The practitioner heuristics fell clearly short of model-based allocation. Planting the sunniest, busiest streets achieved 46--85\% of greedy's reduction across patches and budgets, and 1.4--3.3 times the reduction of random layouts. Without the flow weighting, the sun-only rule achieved 29--71\% of greedy's reduction. Flow weighting therefore mattered within the rule. Because greedy uses the same flows as the sun $\times$ flow rule, the remaining gap reflects what the rule lacks: the hourly crown-shadow geometry and the heat-stress threshold. Sunny streets are not necessarily those where a tree shades the walking path at the hours of heat stress.
-
-NSGA-III did not outperform greedy on cooling. Across all patches and budgets, its layouts lay within $-0.05$ to $+0.02$ percentage points of greedy, even with 15,001 GNN evaluations and 50,051 linear evaluations per patch. Part of this agreement is built in by greedy seeding; without it, the same search reached only 60--91\% of greedy's reduction at each budget, and the hypervolume of its front was 2--6\% lower. Greedy is thus hard to beat on cooling, not merely matched by construction. The close performance of the linear surrogate indicates that shading was nearly additive, making the dose objective close to a coverage problem, for which greedy selection is near-optimal~\citep{nemhauser1978}; the heat-stress threshold and overlapping crowns make this only approximate.
-
-\input{tables/T4_benchmark.tex}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{F5_benchmark_unseen_cities.pdf}
-  \caption{Engine-verified reduction of person-weighted heat dose (UTCI above 26~\degC, weighted by pedestrian flow and time on segment) in the four test patches against the number of trees. Greedy allocation (open circles), NSGA-III on the linear surrogate (squares) and on the GNN (small filled circles) largely coincide. Dashed and dotted grey lines are the practitioner heuristics with and without flow weighting; random layouts show the mean (triangles) and range (band) of ten layouts per budget.}
-  \label{fig:F5}
-\end{figure}
-
-\subsection{Planting for people versus planting for space}\label{sec:res-space}
-
-Optimising heat over space put trees in different places from optimising pedestrian exposure (Table~\ref{tab:T8_objectives}). Layouts optimised for the length-weighted mean UTCI overlapped with the exposure layouts with a Jaccard index of only 0.14--0.61 and delivered 43--89\% of their reduction of the person-weighted dose, and 43--73\% at budgets of 5--10\% of slots, where the choice of streets matters most. The space-dose objective, which keeps the heat-stress threshold but treats every street as equally used, behaved alike, delivering 46--87\% of the pedestrian benefit. The cost in the other direction was small: the exposure layouts achieved 70--96\% of the space-mean objective's own reduction of mean UTCI. Weighting by where people walk therefore gained much pedestrian cooling for little loss of spatial cooling.
-
-Expressed in trees, pedestrian-weighted allocation matched the benefit of the mean random layout with 59--83\% fewer trees, and that of the sun $\times$ flow rule with 28--56\% fewer trees, across patches and budgets (Table~\ref{tab:T8_objectives}).
-
-\input{tables/T8_objectives.tex}
-
-\subsection{Equity trade-offs available on the Pareto front}\label{sec:res-equity}
-
-At every budget we selected, among NSGA-III (GNN) front layouts keeping at least 90\% of greedy's engine-verified cooling, the layout with the lowest between-district Theil index (Table~\ref{tab:T5_equity}). Such layouts reduced the Theil index by up to 8.2\% (Rotterdam Oude Westen, 75 trees), and by 2.8--5.1\% in the other patches at budgets of 50--100 trees, while retaining 90--94\% of greedy's cooling. Gains at the lowest budgets were small (0.0--1.7\%). Fig.~\ref{fig:F6} shows the front and the knee layout for Rotterdam Centrum.
-
-The per-district dose reductions show how these gains arise. In 19 of the 20 patch--budget combinations, the equity-selected layout gave the district with the lowest per-capita dose less cooling than greedy did, by up to 2.79 percentage points. The district with the highest per-capita dose received more cooling in 15 combinations, but by at most 1.61 percentage points and with a median of 0.15. The lower Theil index therefore came mainly from cooling the least exposed district less. No district received more dose than without new trees, and districts are ranked here by modelled dose per unit of floor area, not by social deprivation.
-
-Across five random seeds of the NSGA-III run, cooling results were stable but equity results were not. The dose reduction of the layout picked at each budget varied between seeds by a standard deviation of at most 0.02 percentage points and stayed within $-0.05$ to $+0.03$ points of greedy. In a subsample of 100 front layouts per seed, a layout that kept 90\% of greedy's cooling and lowered the Theil index was found in 68 of the 100 patch--budget--seed combinations, with a median change of $-2.7$\%. The change varied between seeds by a standard deviation of up to 6.3 percentage points, and in 3 combinations the best available layout was less equal than greedy. This asymmetry follows from the seeding: the initial population starts near the cooling optimum, whereas equity-improving layouts must be found by crossover and mutation alone. The equity trade-offs in Table~\ref{tab:T5_equity} are therefore illustrations of what a multi-objective search can find, with the 8.2\% reduction as a favourable case, not stable estimates.
-
-\input{tables/T5_equity.tex}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{F6_pareto_front_and_map.pdf}
-  \caption{Pareto front and knee layout for Rotterdam Centrum. (a) NSGA-III (GNN) front of engine-verified dose reduction against the number of trees, coloured by the Theil index of per-capita dose across four districts (darker is more equal); orange circles mark the four optimised layouts verified with SOLWEIG-GPU. (b) Knee layout: buildings grey, existing canopy green, water light blue, new trees blue points; street segments are coloured by the mean cooling simulated by SOLWEIG-GPU over 08:00--19:00 on the three heatwave days. The scale bar is 100~m. Map lines delineate study areas and do not necessarily depict accepted national boundaries.}
-  \label{fig:F6}
-\end{figure}
-
-\subsection{Sensitivity to modelling choices}\label{sec:res-sens}
-
-The size of the new trees mattered most for the magnitude of cooling (Table~\ref{tab:T7_sensitivity}). With young crowns the greedy layouts reduced dose at 40\% of slots by 2.30--3.39\%, and with mature crowns by 7.77--11.55\%, against 4.75--7.25\% with the reference crown. Crown transmissivity, the street wind factor, the gravity decay and the heat-stress threshold changed this reduction much less. The comparisons between methods held in every setting. Greedy layouts reduced dose at least 1.7 times more than random layouts, and the sun $\times$ flow heuristic never exceeded 88\% of greedy's reduction. When the objective changed, the re-optimised greedy layouts overlapped strongly with the reference layouts, with a Jaccard index of 0.71--1.00, and re-optimising gained at most 0.06 percentage points of dose reduction. The choice of streets is therefore robust to the uncertain flow and threshold parameters; the main uncertainty in the size of the benefit is how large the trees grow.
-
-\input{tables/T7_sensitivity.tex}
+\input{tables/T9_international.tex}
 
 \subsection{Cross-model verification with SOLWEIG-GPU}\label{sec:res-verify}
 
@@ -299,48 +260,34 @@ At the level of individual segment-hours, the change in UTCI correlated with SOL
 %% ==========================================================================================
 \section{Discussion}\label{sec:discussion}
 
-\subsection{Planting for people, not for space}
+\subsection{From case results to a condition}
+Studies of tree placement usually report how much a better layout gains in one place. Equation~(\ref{eq:share}) states when a gain should be expected. Exposure weighting is valuable to the extent that busy streets and streets that benefit from shade are different streets, and that extent differs between neighbourhoods. Where movement is spread evenly, or where the streets that gain most are also the busy ones, a space-based objective loses little and a municipality need not collect flow data. Where movement concentrates on few streets, the same objective can waste most of a small planting budget. This also offers a reading of why results from single sites differ.
 
-The objective decides where trees go. Space-based objectives of the kind used in earlier placement studies~\citep{schrodi2023,wallenberg2022} put most new trees on other streets than a pedestrian-weighted objective, and at small budgets they delivered as little as 43\% of its pedestrian benefit, because they spend shade on hot streets that few people use. The reverse cost was small, so pedestrian weighting is the safer default whenever the aim is to protect people rather than to lower an area-average temperature. The comparison also gives the benefit in the unit that municipal tree programmes budget in: for equal pedestrian benefit, the pedestrian-weighted layouts needed 28--56\% fewer trees than the best rule of thumb we tested, and 59--83\% fewer than unplanned planting.
+The expression is the lognormal form of a general property of selection on a proxy: the value lost depends on the spread of the factor that the proxy ignores and on its correlation with the factor that it uses. The same reasoning may apply to other interventions whose effects add up and whose users are unevenly distributed, such as shade structures or cool pavements, although we tested it only for trees.
 
-\subsection{Mechanism-level features, not model capacity, carry transfer}
-
-Generalisation to an unseen city and to another country's input regime came from describing the shading mechanism on the graph edges, not from a more expressive network: a linear model on the crown-shadow features came within 7\% of the GNN in Rotterdam, and the GNN's advantage grew only with planting density and under the input shift in Freiburg. Unlike recent physics-informed graph models of urban microclimate~\citep{xin2025}, the physics enters here through intervention-specific edges. Two lessons apply to surrogate-assisted planning beyond trees: validating on held-out \emph{interventions} of training scenes overstates transfer, and the aggregation operator must respect how interventions combine, since attention normalises away the number of trees.
-
-\subsection{What multi-objective optimisation adds}
-
-NSGA-III did not improve cooling over greedy allocation and, without greedy seeding, fell short of it. When interventions act nearly additively, greedy is a strong, transparent and cheap baseline~\citep{nemhauser1978}, and studies proposing multi-objective or learned optimisers for tree placement should report it together with an unseeded run of their optimiser.
-
-\subsection{Implications for urban forestry practice}
-
-For planners, most of the benefit comes from \emph{which} streets receive trees, and common rules of thumb capture only part of it. The gap arises because the cooling a tree gives depends on where its shadow falls during the hours of heat stress, relative to the walking path and to the shade that buildings already cast.
-
-The decision-relevant model is nevertheless simple. A linear model on the crown-shadow features combined with greedy allocation matched the best cooling that any tested search found, so a municipality can rank candidate positions with a transparent shading calculation and a pedestrian-flow estimate, and use a fuller surrogate where planting is dense. Our method assumes that every candidate slot is plantable; in practice, below-ground utilities, sidewalk width, sight lines and species choice remove many positions. The ranking can be applied to the plantable subset once these constraints are mapped, but we did not test how much they reduce the attainable cooling. The benefit also builds up over years of growth: young crowns gave about half and mature crowns about one and a half times the dose reduction of the reference crown (Section~\ref{sec:res-sens}), which favours species and planting conditions that let crowns reach full size.
-
-The multi-objective front adds explicit trade-offs between cooling, equity and budget, but the gains are modest: new trees remove only a few percent of total dose, and the more equal layouts mostly withhold cooling from the least exposed district. A planner who wants to target the most exposed district should therefore constrain the allocation directly, for example with a minimum share of trees per district, rather than rely on an inequality index alone.
+\subsection{Using the rule in planning}
+The rule supports graded effort. With only a street network and destinations, the dispersion of flow indicates roughly whether exposure weighting is likely to matter. With building and canopy heights in addition, one single-tree shading calculation per candidate position and Eq.~(\ref{eq:share}) give the expected retained share for any budget. If the share is low, a greedy ranking by pedestrian dose was sufficient in our tests; a multi-objective optimiser added nothing to cooling, and a learned graph model little over a linear one. The benefit also builds up over years of growth: young crowns gave about half and mature crowns about one and a half times the dose reduction of the reference crown (Supplementary Material S5), which favours species and planting conditions that let crowns reach full size. Below-ground utilities, sidewalk width, sight lines and species choice remove many positions in practice; the rule can be applied to the plantable subset.
 
 \subsection{Decision reliability}
-
-Every reported outcome was re-simulated by the physics engine, and SOLWEIG-GPU, developed independently of our engine, confirmed the cooling of optimised layouts in an unseen city. The independent model found 11--25\% \emph{more} cooling than the engine (the engine's 10--20\% underestimate, expressed relative to the engine), so the reported totals are, if anything, conservative. Directly under the new crowns, however, the engine cooled more than SOLWEIG, by up to 0.39~\degC{} on average, while SOLWEIG spread a weaker cooling over about three times as many segment-hours. The predicted cooling of a single planted street is therefore an upper estimate and the predicted total benefit a lower one. The correlation of 0.91--0.94 between GNN and SOLWEIG changes shows that the surrogate ranks streets consistently with the reference model. The hourly conformal margin adds no further guarantee, because its coverage on optimised layouts fell below the nominal level.
+SOLWEIG-GPU, developed independently of our engine, confirmed the cooling of optimised layouts in Rotterdam. The independent model found 11--25\% \emph{more} cooling than the engine, so the reported totals there are, if anything, conservative. Directly under new crowns, however, the engine cooled more than SOLWEIG, by up to 0.39~\degC{} on average. The predicted cooling of a single planted street is therefore an upper estimate. In the other cities only the radiation field of the existing streets was compared, not the cooling of planted layouts.
 
 \subsection{Limitations}\label{sec:limitations}
 
-\paragraph{Population proxy} District population was approximated by building floor area, with all vulnerability weights set to one. Floor area includes non-residential space, so it represents the people present in buildings rather than residents and ignores age and other drivers of heat vulnerability; the dose itself accrues to pedestrians, who are not necessarily residents. Because trips are generated uniformly per network node while the denominator grows with building height, high-rise quadrants appear less exposed per capita, and the Theil index also depends on where the quadrant boundaries fall. The equity results (Table~\ref{tab:T5_equity}) demonstrate the method and the size of the trade-off, not distributional effects on residents, and census population and age structure must replace the proxy before equity conclusions are drawn for specific neighbourhoods.
+\paragraph{Pedestrian flows} Flows come from a gravity model with uniform trip origins, shortest paths and one pattern for all hours, and were not calibrated against counts. The prediction is a statement about a given flow field; if the true flows are more concentrated than modelled, the true retained share is likely to be lower. Counted flows are the most important missing test.
 
-\paragraph{One practice rule and one surrogate run} The practitioner comparison covers one family of rules. Others, such as planting at hot spots of a simulated heat map or filling municipal canopy gaps, were not tested and could come closer to the model-based allocation. The accuracy differences between the GNN and the linear model come from a single training run of each, so the smaller differences should be read as indicative.
+\paragraph{Form of the prediction} The expression assumes lognormal single-tree values and additive effects. It over-predicted the retained share by 3.9 points on average and was least accurate at small budgets. Its parameters are estimated from the same single-tree values that define the space-based ranking, so it explains and screens rather than replaces a shading calculation; only the coefficient of variation of flow is independent of that calculation.
 
-\paragraph{Uniform trip generation} The gravity model used uniform trip origins, shortest paths and one flow pattern for all hours, and was not calibrated against pedestrian counts. Other assumptions, such as residential origins or transit-weighted destinations, could change the selected layouts, though not the physics of tree cooling.
+\paragraph{Geographical coverage} The international set covers six cities but no city in Africa or Asia, where open building heights were mostly missing. Twelve windows are not a sample of the world's urban forms, and informal settlements in particular are absent.
 
-\paragraph{Single-patch, model-only verification} The SOLWEIG-GPU verification covers four optimised layouts in one patch on three heatwave days, and the shaded-stratum bias in high-rise districts (Section~\ref{sec:res-engine}) suggests that agreement may be weaker in other morphologies. Both the acceptance gate and the verification use SOLWEIG-GPU as the reference, so neither tests absolute \tmrt{} against observations; field measurements under newly planted trees are needed to confirm the absolute size of the cooling.
+\paragraph{Models} The engine is 2.5D and radiative: it does not model wind fields, evapotranspiration or tree effects on air temperature, and it was calibrated on one Dutch patch-day. In four of six other cities its bias exceeded 1~K. The analysis covers 36 daytime hours on three heat days per city with leaf-on crowns, not a season, and one crown form for all climates. Neither SOLWEIG comparison replaces field measurements under newly planted trees.
 
-\paragraph{Further limitations} The engine is 2.5D and radiative: it does not model wind fields, evapotranspiration or tree effects on air temperature, simplifies wall temperatures and sky anisotropy, and was calibrated on a single patch-day. The analysis covers 36 daytime hours on three heatwave days with leaf-on crowns, not a season. All results use one trained GNN, and apart from Freiburg all patches lie in the temperate maritime climate of the Netherlands.
+\paragraph{Equity} The district analysis in Supplementary Material S4 uses building floor area as a population proxy and supports no conclusion about particular residents.
 
 %% ==========================================================================================
 \section{Conclusions}\label{sec:conclusions}
 
-Where street trees go can matter as much as how many are planted, and the answer depends on whom the planting is for. Layouts optimised for heat over street space delivered 43--89\% of the pedestrian benefit of layouts optimised for the people who walk the streets, while the pedestrian-weighted layouts kept 70--96\% of the spatial cooling. Pedestrian-weighted allocation reduced engine-verified pedestrian heat dose 1.8--6.0 times more than random layouts and reached the benefit of a practitioner rule that plants the sunniest, busiest streets with 28--56\% fewer trees. The best cooling of any tested search came from a transparent combination of crown-shadow features, pedestrian flows and greedy allocation; multi-objective search added no cooling but made the trade-off with between-district equity explicit, reducing between-district inequality by up to 8.2\% at 90\% of greedy's cooling. A GNN surrogate with crown-shadow edges predicted tree-induced UTCI change in an unseen city with an error of 0.063~\degC{} and a correlation of 0.906, and in a German city with largely imputed building heights its error was 0.075~\degC. SOLWEIG-GPU confirmed the cooling of optimised layouts. Census population, counted pedestrian flows, plantability constraints and field measurements are the next steps towards municipal use.
+How much pedestrian cooling is lost by planting for street space rather than for people is not a constant: across 30 neighbourhoods, space-based placement retained from about one fifth of the pedestrian benefit to all of it. A closed-form expression in the dispersion of shade potential, the dispersion of pedestrian flow, their correlation and the budget predicted the retained share with a correlation of 0.92 and a mean error of 5.4 percentage points, including in twelve neighbourhoods in other regions that played no part in its derivation. The concentration of pedestrian flow matters most. Where it is high and budgets are small, planting should follow pedestrians; where it is low, a space-based objective loses little. In the tested neighbourhoods, a greedy ranking by pedestrian dose matched the best cooling found by any search, with substantially fewer trees than random planting or a common rule of thumb. Counted pedestrian flows, cities of Africa and Asia, plantability constraints and field measurements are the next tests.
 
-%% ==========================================================================================
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
@@ -348,7 +295,7 @@ The authors declare that they have no known competing financial interests or per
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Data and code availability}
-All input data are open and were accessed on 25 November 2026. 3DBAG and the Open-Meteo archive are distributed under the Creative Commons Attribution 4.0 licence (CC BY 4.0). The walkable network, destinations and water polygons derive from OpenStreetMap through Overture Maps and are \copyright{} OpenStreetMap contributors, available under the Open Database Licence (ODbL). The global 1~m canopy height map (Tolan et al., 2024) is distributed under CC BY 4.0. The analysis code, configuration and frozen-dataset hash record are available at a public repository (link withheld for double-anonymised review; provided on the title page). The repository provides a single command, \texttt{reproduce.py}, that regenerates every figure and table from the released results and checks them against the published versions, and an interactive dashboard that shows the layouts and their cooling for every test patch. The released results (processed scenes, counterfactual labels, trained surrogates, and the benchmark and verification outputs, with a checksum for every file) will be deposited in a Zenodo archive with a DOI on publication. Code and data are available to reviewers through the editor on request.
+All input data are open and were accessed on 25 November 2026 (development set) and 13 December 2026 (international set). 3DBAG and the Open-Meteo archive are distributed under the Creative Commons Attribution 4.0 licence (CC BY 4.0). The walkable network, destinations and water polygons derive from OpenStreetMap through Overture Maps and are \copyright{} OpenStreetMap contributors, available under the Open Database Licence (ODbL). The global 1~m canopy height map (Tolan et al., 2024) is distributed under CC BY 4.0. The analysis code, configuration and frozen-dataset hash record are available at a public repository (link withheld for double-anonymised review; provided on the title page). The repository provides a single command, \texttt{reproduce.py}, that regenerates every figure and table from the released results and checks them against the published versions, and an interactive dashboard that shows the layouts and their cooling for every test patch. The released results (processed scenes, counterfactual labels, trained surrogates, and the benchmark and verification outputs, with a checksum for every file) will be deposited in a Zenodo archive with a DOI on publication. Code and data are available to reviewers through the editor on request.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the writing process}
 During the preparation of this work the authors used Claude (Anthropic) in order to assist with software development, data analysis scripting, literature organization, and language editing. After using this tool, the authors reviewed, verified, and edited the content and code as needed and take full responsibility for the content of the published article.

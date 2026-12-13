@@ -1,6 +1,6 @@
 Highlights
-- Trees placed to cool street space gave 43–89% of the pedestrian benefit
-- Planting where people walk needed 28–56% fewer trees than a common rule
-- Same pedestrian cooling with 59–83% fewer trees than random planting
-- Pedestrian-weighted layouts kept 70–96% of the spatial cooling
-- A simple greedy shading ranking matched every tested optimiser
+- A closed-form rule predicts when street trees should follow pedestrians
+- Tested in 30 neighbourhoods, 12 of them outside the development region
+- Predicted and simulated shares agree (r = 0.92, mean error 5.4 points)
+- Concentration of pedestrian flow decides how much pedestrian data matter
+- Weighted planting needed 14–56% fewer trees than a common planner rule

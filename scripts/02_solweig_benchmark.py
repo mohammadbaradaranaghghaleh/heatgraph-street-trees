@@ -91,7 +91,7 @@ def prepare(patch_id, day, cfg):
     in_dir = DATA_DIR / "validation" / patch_id / day
     write_solweig_inputs(p, in_dir, day)
     ref = read_stack(run_reference(in_dir, day), p.grids.dsm.shape)
-    rows = local_day_rows(p.weather, day)
+    rows = local_day_rows(p.weather, day, p.patch.extra.get("tz", "Europe/Amsterdam"))
     if len(rows) != ref.shape[0]:
         raise ValueError(f"{len(rows)} forcing rows vs {ref.shape[0]} reference bands")
     parts = engine_parts(p, rows, cfg)

@@ -1,0 +1,25 @@
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{The twelve neighbourhoods outside the development region. $\sigma_s$, $\sigma_f$ and $\rho$ are the dispersion of shade potential, the dispersion of pedestrian flow and their correlation (Section~\ref{sec:theory}). Shares are the pedestrian benefit of space-optimised layouts relative to pedestrian-weighted layouts, as ranges over five budgets. GNN skill is the reduction in error of the tree-induced UTCI change relative to predicting no change. The last column is the range of trees saved by greedy allocation against the sun $\times$ flow rule.}
+\label{tab:T9_international}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Neighbourhood & Climate & $\sigma_s$ & $\sigma_f$ & $\rho$ & \makecell[r]{Observed\\share (\%)} & \makecell[r]{Predicted\\share (\%)} & \makecell[r]{GNN\\skill (\%)} & \makecell[r]{Trees\\saved (\%)} \\
+\midrule
+Los Angeles, downtown & Csa & 0.55 & 0.48 & $+0.06$ & 71--92 & 77--91 & 63 & 16--36 \\
+Los Angeles, Koreatown & Csa & 0.57 & 0.50 & $+0.07$ & 76--91 & 76--91 & 58 & 14--31 \\
+New York, East Village & Cfa & 0.40 & 0.47 & $-0.03$ & 78--85 & 69--86 & 58 & 21--26 \\
+New York, Midtown & Cfa & 0.57 & 0.48 & $+0.09$ & 73--88 & 79--92 & 41 & 23--42 \\
+Phoenix, downtown & BWh & 0.56 & 0.48 & $-0.05$ & 74--88 & 75--90 & 51 & 33--41 \\
+Phoenix, Roosevelt & BWh & 0.45 & 0.61 & $+0.09$ & 58--83 & 65--85 & 49 & 22--36 \\
+S\~ao Paulo, Paulista & Cfa/Cwa & 0.47 & 0.56 & $-0.26$ & 42--77 & 60--82 & 45 & 27--32 \\
+S\~ao Paulo, Rep\'ublica & Cfa/Cwa & 0.58 & 0.57 & $-0.24$ & 51--88 & 66--85 & 38 & 31--44 \\
+Sydney, CBD & Cfa & 0.68 & 0.37 & $-0.02$ & 88--94 & 87--95 & 33 & 23--30 \\
+Sydney, Pyrmont & Cfa & 0.50 & 0.64 & $+0.18$ & 61--85 & 68--87 & 44 & 17--32 \\
+Vienna, Josefstadt & Cfb/Dfb & 0.74 & 0.51 & $-0.08$ & 73--90 & 79--92 & 59 & 46--54 \\
+Vienna, Leopoldstadt & Cfb/Dfb & 0.76 & 0.55 & $-0.46$ & 66--88 & 73--89 & 65 & 35--36 \\
+\bottomrule
+\end{tabular}
+\end{table}

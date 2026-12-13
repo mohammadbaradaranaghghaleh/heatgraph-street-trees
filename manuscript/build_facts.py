@@ -27,6 +27,7 @@ def main():
     rows = list(csv.DictReader(open(D / "raw" / "ingest_summary.csv", encoding="utf-8")))
     cfg = tomllib.load(open(ROOT / "configs" / "patches.toml", "rb"))
     nl = [p for p in cfg["patch"]]
+    rows = [r for r in rows if not r["patch"].startswith("gl_")]
     F["n_patches"] = len(rows)
     F["n_nl_patches"] = len(nl)
     F["n_nl_cities"] = len({p["city"] for p in nl})
@@ -50,7 +51,7 @@ def main():
     sh = [v["daytime_calibrated"]["shaded"]["bias"] for v in c["held_out"].values()]
     F["shaded_bias_range"] = [min(sh), max(sh)]
     # ---- dataset
-    metas = [j(p) for p in sorted((D / "processed").glob("*/meta.json"))]
+    metas = [j(p) for p in sorted((D / "processed").glob("*/meta.json")) if not p.parent.name.startswith("gl_")]
     F["n_plantings_total"] = sum(m["n_plantings"] for m in metas)
     F["n_plantings_per_patch"] = metas[0]["n_plantings"]
     F["hours"] = metas[0]["hours"]
@@ -230,6 +231,53 @@ def main():
         T = [r for v in j(p)["patches"].values() for r in v["rows"]]
         F["nov_trees_saving_vs_random_range"] = rng([r["saving_vs_random_pct"] for r in T])
         F["nov_trees_saving_vs_sunflow_range"] = rng([r["saving_vs_sunflow_pct"] for r in T])
+    # ---- Urban Climate revision: theory (15), international patches (16), engine checks (17, 18)
+    th = j(D / "stage5" / "theory.json")["patches"]
+    gl = j(D / "stage5" / "theory_global.json")["patches"]
+    allp = {**th, **gl}
+
+    def fit(ps, key="predicted_share_pct"):
+        o = np.array([r["observed_share_pct"] for v in ps.values() for r in v["rows"]])
+        q = np.array([r[key] for v in ps.values() for r in v["rows"]])
+        return {"n": len(o), "r": float(np.corrcoef(o, q)[0, 1]), "mae": float(np.abs(q - o).mean()),
+                "bias": float((q - o).mean())}
+
+    obs = np.array([[r["observed_share_pct"] for r in v["rows"]] for v in allp.values()])
+    pred = np.array([[r["predicted_share_pct"] for r in v["rows"]] for v in allp.values()])
+    F["th_fit"] = {"main": fit(th), "intl": fit(gl), "all": fit(allp), "additive": fit(allp, "additive_share_pct")}
+    F["th_by_budget_r"] = [float(np.corrcoef(obs[:, i], pred[:, i])[0, 1]) for i in range(obs.shape[1])]
+    F["th_by_budget_mae"] = [float(x) for x in np.abs(obs - pred).mean(0)]
+    F["th_by_budget_const_mae"] = [float(np.abs(o - (o.sum() - o) / (len(o) - 1)).mean()) for o in obs.T]
+    F["th_const_mae"] = float(np.mean(F["th_by_budget_const_mae"]))
+    F["th_obs_range"] = [float(obs.min()), float(obs.max())]
+    mean_obs = obs.mean(1)
+    F["th_corr_with_mean_share"] = {k: float(np.corrcoef([v[k] for v in allp.values()], mean_obs)[0, 1])
+                                    for k in ("sigma_f", "sigma_s", "rho_sf")}
+    for k in ("sigma_f", "sigma_s", "rho_sf"):
+        F[f"th_{k}_range"] = [min(v[k] for v in allp.values()), max(v[k] for v in allp.values())]
+    F["th_network_cv"] = j(D / "stage5" / "network_screen.json")
+    I = j(D / "stage5" / "international.json")["patches"]
+    F["n_intl_patches"] = len(I)
+    F["n_all_patches"] = len(allp)
+    rows = [r for v in I.values() for r in v["rows"]]
+    for k in ("greedy_over_random", "sunflow_share_of_greedy_pct", "saving_vs_random_pct", "saving_vs_sunflow_pct"):
+        x = [r[k] for r in rows if r[k] is not None]
+        F[f"intl_{k}_range"] = [min(x), max(x)]
+    for m in ("gnn", "linear"):
+        t = [v["transfer"][m] for v in I.values()]
+        F[f"intl_{m}_mae_range"] = [min(x["change_mae"] for x in t), max(x["change_mae"] for x in t)]
+        F[f"intl_{m}_corr_range"] = [min(x["change_corr"] for x in t), max(x["change_corr"] for x in t)]
+        sk = [100 * (1 - x["change_mae"] / x["zero_change_mae"]) for x in t]
+        F[f"intl_{m}_skill_range"] = [min(sk), max(sk)]
+    gates = [v["gate"] for v in j(D / "validation" / "international.json")["cases"].values()]
+    F["intl_val_mae_range"] = [min(g["mae_all"] for g in gates), max(g["mae_all"] for g in gates)]
+    F["intl_val_bias_range"] = [min(g["bias_all"] for g in gates), max(g["bias_all"] for g in gates)]
+    F["intl_val_n_pass"] = sum(g["pass"] for g in gates)
+    H = j(D / "stage5" / "theory_global_hotcal.json")
+    d = np.array([abs(a["observed_share_pct"] - b["observed_share_pct"]) for k, v in H["patches"].items()
+                  for a, b in zip(v["rows"], gl[k]["rows"])])
+    F["hotcal"] = {"mean_change_pp": float(d.mean()), "max_change_pp": float(d.max()), "fit": fit(H["patches"]),
+                   "n_pass": sum(g["pass"] for g in H["gates"].values()), "params": H["params"]}
     (ROOT / "manuscript" / "facts.json").write_text(json.dumps(F, indent=2, default=float), encoding="utf-8")
     print(json.dumps({k: F[k] for k in F if k not in ("held_out", "bench", "solweig", "density", "split")}, indent=1,
                      default=float))
