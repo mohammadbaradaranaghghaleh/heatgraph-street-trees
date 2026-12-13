@@ -71,7 +71,7 @@ Street trees are often placed to reduce heat averaged over street space, althoug
 \end{abstract}
 
 \begin{keyword}
-Street trees \sep Outdoor thermal comfort \sep Pedestrian heat exposure \sep Tree planting strategy \sep Urban heat \sep Transferability
+Urban heat \sep Thermal comfort \sep Tree planting \sep Pedestrians \sep Shade \sep Transferability
 \end{keyword}
 
 \end{frontmatter}
@@ -415,7 +415,7 @@ SOLWEIG-GPU, developed independently of our engine, confirmed the cooling of opt
 
 \subsection{Limitations}\label{sec:limitations}
 
-\paragraph{Pedestrian flows} Flows come from a gravity model with uniform trip origins, shortest paths and one pattern for all hours, and were not calibrated against counts. The prediction is a statement about a given flow field; if the true flows are more concentrated than modelled, the true retained share is likely to be lower. Counted flows are the most important missing test.
+\paragraph{Pedestrian flows} Flows come from a gravity model with uniform trip origins, shortest paths and one pattern for all hours, and were not calibrated against counts. Pedestrians are treated as one population, without distinction by sex, gender, age or health, so differences between these groups in walking patterns or heat sensitivity are not represented. The prediction is a statement about a given flow field; if the true flows are more concentrated than modelled, the true retained share is likely to be lower. Counted flows are the most important missing test.
 
 \paragraph{Form of the prediction} The expression assumes lognormal single-tree values and additive effects. It over-predicted the retained share by 3.9 points on average and was least accurate at small budgets. Its parameters are estimated from the same single-tree values that define the space-based ranking, so it explains and screens rather than replaces a shading calculation; only the coefficient of variation of flow is independent of that calculation.
 
@@ -442,9 +442,9 @@ The authors declare that they have no known competing financial interests or per
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Data and code availability}
-All input data are open and were accessed on 25 November 2026 (development set) and 13 December 2026 (international set). 3DBAG and the Open-Meteo archive are distributed under the Creative Commons Attribution 4.0 licence (CC BY 4.0). The walkable network, destinations and water polygons derive from OpenStreetMap through Overture Maps and are \copyright{} OpenStreetMap contributors, available under the Open Database Licence (ODbL). The global 1~m canopy height map (Tolan et al., 2024) is distributed under CC BY 4.0. The analysis code, configuration and frozen-dataset hash record are available at \url{https://github.com/mohammadbaradaranaghghaleh/heatgraph-street-trees}. The repository provides a single command, \texttt{reproduce.py}, that regenerates every figure and table from the released results and checks them against the published versions, and an interactive dashboard that shows the layouts and their cooling for every test patch. The released results (processed scenes, counterfactual labels, trained surrogates, and the benchmark and verification outputs, with a checksum for every file) will be deposited in a Zenodo archive with a DOI on publication. Code and data are available to reviewers from the corresponding author on request.
+All input data are open and were accessed on 25 November 2026 (development set) and 13 December 2026 (international set). 3DBAG and the Open-Meteo archive are distributed under the Creative Commons Attribution 4.0 licence (CC BY 4.0). The walkable network, destinations and water polygons derive from OpenStreetMap through Overture Maps and are \copyright{} OpenStreetMap contributors, available under the Open Database Licence (ODbL). The global 1~m canopy height map (Tolan et al., 2024) is distributed under CC BY 4.0. The analysis code, configuration and frozen-dataset hash record are available at \url{https://github.com/mohammadbaradaranaghghaleh/heatgraph-street-trees}. The repository provides a single command, \texttt{reproduce.py}, that regenerates every figure and table from the released results and checks them against the published versions, and an interactive dashboard that shows the layouts and their cooling for every test patch. The released results (processed scenes, counterfactual labels, trained surrogates, and the benchmark and verification outputs, with a checksum for every file) are deposited in Zenodo (\url{https://doi.org/10.5281/zenodo.25167000}).
 
-\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 During the preparation of this work the authors used Claude (Anthropic) in order to assist with software development, data analysis scripting, literature organization, and language editing. After using this tool, the authors reviewed, verified, and edited the content and code as needed and take full responsibility for the content of the published article.
 
 \bibliographystyle{elsarticle-harv}

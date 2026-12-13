@@ -313,7 +313,7 @@ for a in [a for a in ANCHORS if not a.startswith(GONE) and not any(g in a for g 
     check(a in both, f"anchored claim not found verbatim: '{a[:90]}'")
 allowed |= set(WHITELIST)
 prose = body[body.index("\\begin{document}") if "\\begin{document}" in body else 0:]   # preamble settings are not claims
-prose = re.sub(r"\\(label|ref|eqref|input|includegraphics|cite[pt]?|citealp|graphicspath|usepackage|documentclass|journal)"
+prose = re.sub(r"\\(label|ref|eqref|input|includegraphics|cite[pt]?|citealp|graphicspath|usepackage|documentclass|journal|url)"
                r"(\[[^\]]*\])?\{[^}]*\}", " ", prose)
 prose = re.sub(r"\\(begin|end)\{[^}]*\}", " ", prose)
 untraced = sorted({n for n in re.findall(r"(?<![\w.])\d+(?:,\d{3})*(?:\.\d+)?", prose)

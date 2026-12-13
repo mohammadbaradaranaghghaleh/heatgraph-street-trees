@@ -27,6 +27,7 @@ def j(p):
 
 def figure(th, gl):
     plt.rcdefaults()   # same output whether run alone or after the other figure scripts
+    plt.rcParams["pdf.fonttype"] = 42
     fig, ax = plt.subplots(1, 3, figsize=(11, 3.6))
     for data, label, color, marker in ((th, "Netherlands and Germany", "#4c72b0", "o"),
                                        (gl, "Other cities", "#dd8452", "s")):

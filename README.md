@@ -225,6 +225,8 @@ python scripts/demo_synthetic_pipeline.py     # synthetic end-to-end run (no dat
 
 ## Licence and citation
 
+Released results (data archive for the current paper): <https://doi.org/10.5281/zenodo.25167000>.
+
 <!-- TODO(authors): choose a licence for this code (add LICENSE) and add CITATION.cff once the paper is accepted. -->
 
 SOLWEIG-GPU is GPL-3.0. It is used only as an external reference program in a separate environment

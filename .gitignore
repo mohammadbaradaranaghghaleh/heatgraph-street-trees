@@ -34,3 +34,5 @@ manuscript/*.synctex.gz
 Thumbs.db
 .vscode/
 .idea/
+
+manuscript/upload_urban_climate/
